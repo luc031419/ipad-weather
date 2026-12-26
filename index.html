@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="台中天氣看板">
   <meta name="format-detection" content="telephone=no">
-  <title>臺中即時天氣與空氣品質看板 — iPad Air 常駐版</title>
+  <title>全臺 368 鄉鎮即時天氣與空氣品質看板 — iPad Air 常駐版</title>
   <style>
     * {
       -webkit-box-sizing: border-box;
@@ -52,7 +52,7 @@
       max-width: 1200px;
       min-height: 100vh;
       margin: 0 auto;
-      padding: 20px 22px 16px 22px;
+      padding: 12px 18px 10px 18px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -80,9 +80,9 @@
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      padding-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid #1e293b;
-      margin-bottom: 14px;
+      margin-bottom: 9px;
     }
     .clock-group {
       display: -webkit-box;
@@ -95,7 +95,7 @@
       flex-wrap: wrap;
     }
     .clock-time {
-      font-size: 54px;
+      font-size: 46px;
       font-weight: 700;
       letter-spacing: -1.5px;
       line-height: 1;
@@ -222,7 +222,7 @@
       width: 50%;
       padding-left: 8px;
       padding-right: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 9px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -231,8 +231,8 @@
       width: 100%;
       background-color: #0f172a;
       border: 2px solid #1e293b;
-      border-radius: 22px;
-      padding: 20px 22px;
+      border-radius: 18px;
+      padding: 13px 18px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -287,7 +287,7 @@
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      margin: 6px 0 12px 0;
+      margin: 2px 0 8px 0;
     }
     .temp-big-wrap {
       display: -webkit-box;
@@ -298,7 +298,7 @@
       align-items: flex-start;
     }
     .temp-giant {
-      font-size: 86px;
+      font-size: 68px;
       font-weight: 800;
       line-height: 0.95;
       letter-spacing: -3px;
@@ -328,8 +328,8 @@
       align-items: flex-end;
     }
     .weather-svg-lg {
-      width: 78px;
-      height: 78px;
+      width: 64px;
+      height: 64px;
     }
     .weather-desc {
       font-size: 22px;
@@ -356,13 +356,13 @@
     }
     .sub-cell {
       width: 50%;
-      padding: 5px;
+      padding: 4px;
     }
     .sub-box {
       background-color: #152038;
       border: 1px solid #233252;
       border-radius: 14px;
-      padding: 11px 14px;
+      padding: 8px 12px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -413,10 +413,10 @@
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      margin: 4px 0 10px 0;
+      margin: 2px 0 6px 0;
     }
     .aqi-giant {
-      font-size: 86px;
+      font-size: 68px;
       font-weight: 800;
       line-height: 0.95;
       letter-spacing: -3px;
@@ -444,7 +444,7 @@
 
     /* AQI Color Spectrum Bar */
     .aqi-meter-wrap {
-      margin: 4px 0 12px 0;
+      margin: 2px 0 8px 0;
     }
     .aqi-track {
       position: relative;
@@ -486,7 +486,7 @@
       background-color: #0f172a;
       border: 1px solid #1e293b;
       border-radius: 20px;
-      padding: 14px 18px 16px 18px;
+      padding: 11px 15px 12px 15px;
     }
     body.night-active .forecast-panel {
       background-color: #090d16;
@@ -503,7 +503,7 @@
       justify-content: space-between;
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
     .tab-group {
       display: -webkit-inline-box;
@@ -539,6 +539,72 @@
       color: #fcd34d;
     }
 
+    .trend-chart-box {
+      background-color: #0b1222;
+      border: 1px solid #1c2942;
+      border-radius: 14px;
+      padding: 6px 6px 2px 6px;
+      margin-bottom: 7px;
+    }
+    body.night-active .trend-chart-box {
+      background-color: #070b14;
+      border-color: #151f33;
+    }
+    .trend-meta-bar {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      padding: 0 6px 4px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .trend-legend-item {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-right: 12px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .trend-focus-pill {
+      color: #e2e8f0;
+      background-color: #141e33;
+      border: 1px solid #253659;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .trend-svg-holder {
+      width: 100%;
+      display: block;
+    }
+    .slot-card {
+      cursor: pointer;
+      -webkit-transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .slot-card.selected-slot {
+      border-color: #fbbf24;
+      background-color: #1b2845;
+    }
     .slots-row {
       display: -webkit-box;
       display: -webkit-flex;
@@ -560,7 +626,7 @@
       background-color: #141e33;
       border: 1px solid #22304d;
       border-radius: 14px;
-      padding: 10px 8px;
+      padding: 6px 5px;
       text-align: center;
     }
     body.night-active .slot-card {
@@ -575,16 +641,16 @@
       font-size: 14px;
       font-weight: 700;
       color: #cbd5e1;
-      margin-bottom: 6px;
+      margin-bottom: 3px;
     }
     .slot-icon {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 5px auto;
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 3px auto;
       display: block;
     }
     .slot-temp {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -593,12 +659,12 @@
       font-size: 12px;
       font-weight: 600;
       color: #7dd3fc;
-      margin-top: 4px;
+      margin-top: 2px;
     }
     .slot-aqi-tag {
       display: inline-block;
-      margin-top: 5px;
-      padding: 2px 7px;
+      margin-top: 3px;
+      padding: 1px 7px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
@@ -722,6 +788,91 @@
       border-color: #60a5fa;
       color: #ffffff;
     }
+    .tw-search-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .tw-search-input {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1 1 auto;
+      flex: 1 1 auto;
+      background-color: #090e1a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: #f8fafc;
+      font-size: 14px;
+      padding: 9px 12px;
+      margin-right: 8px;
+    }
+    .region-tabs {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin: 0 -3px 6px -3px;
+    }
+    .reg-tab {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #0b1222;
+      color: #94a3b8;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 3px;
+      cursor: pointer;
+    }
+    .reg-tab.active {
+      background-color: #1e293b;
+      border-color: #475569;
+      color: #ffffff;
+    }
+    .county-box {
+      max-height: 118px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: #0a101d;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 6px;
+      margin-bottom: 8px;
+    }
+    .town-box {
+      max-height: 168px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: #0a101d;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 6px;
+    }
+    .opt-btn.county-btn {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .opt-btn.county-btn.selected {
+      background-color: #0f766e;
+      border-color: #2dd4bf;
+      color: #ffffff;
+    }
+    .opt-btn.town-btn {
+      padding: 8px 11px;
+      font-size: 13px;
+    }
+    .zip-sub {
+      font-size: 11px;
+      opacity: 0.72;
+      margin-left: 3px;
+      font-weight: 600;
+    }
     .coord-form {
       display: -webkit-box;
       display: -webkit-flex;
@@ -791,7 +942,7 @@
       flex-wrap: wrap;
       font-size: 11px;
       color: #475569;
-      margin-top: 8px;
+      margin-top: 5px;
       padding: 0 4px;
     }
 
@@ -852,7 +1003,7 @@
       <div class="action-bar">
         <button type="button" class="kiosk-btn loc-btn" id="btn-district">
           <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <span id="el-loc-name">臺中市區</span>
+          <span id="el-loc-name">臺中市・北屯區</span>
         </button>
         <button type="button" class="kiosk-btn" id="btn-night-quick">
           <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
@@ -989,6 +1140,14 @@
         <div class="out-tip" id="el-outing-tip">出門建議：氣溫舒適、空氣良好，早晚留意溫差</div>
       </div>
 
+      <div class="trend-chart-box" id="el-trend-box">
+        <div class="trend-meta-bar">
+          <div id="el-trend-legend"></div>
+          <div class="trend-focus-pill" id="el-trend-focus">點擊節點或下方時段可檢視詳細數值</div>
+        </div>
+        <div class="trend-svg-holder" id="el-trend-svg"></div>
+      </div>
+
       <div class="slots-row" id="el-hourly-row"></div>
       <div class="slots-row" id="el-daily-row" style="display: none;"></div>
     </section>
@@ -1003,12 +1162,29 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal-box">
       <div class="modal-top">
-        <h2 class="modal-title">看板設定與臺中行政區切換</h2>
+        <h2 class="modal-title">看板設定與全臺 368 鄉鎮市區切換</h2>
         <button type="button" class="close-btn" id="btn-close-modal">完成關閉</button>
       </div>
 
-      <div class="sec-title">1. 選擇臺中市觀測區域（點擊立即更新）</div>
-      <div class="pill-grid" id="el-district-pills"></div>
+      <div class="sec-title">1. 選擇全臺 22 縣市與 368 鄉鎮市區（點擊鄉鎮市區立即更新）</div>
+      <div class="tw-search-row">
+        <input type="text" class="tw-search-input" id="inp-tw-search" placeholder="快搜全臺鄉鎮市區、縣市或 3 碼郵遞區號（例：西屯、板橋、鹿港、407、恆春）">
+        <button type="button" class="close-btn" id="btn-clear-search">清除</button>
+      </div>
+      <div class="region-tabs" id="el-region-tabs">
+        <button type="button" class="reg-tab active" data-reg="all">全部縣市 (22)</button>
+        <button type="button" class="reg-tab" data-reg="N">北部</button>
+        <button type="button" class="reg-tab" data-reg="C">中部</button>
+        <button type="button" class="reg-tab" data-reg="S">南部</button>
+        <button type="button" class="reg-tab" data-reg="E">東部・離島</button>
+      </div>
+      <div class="county-box">
+        <div class="pill-grid" id="el-county-pills"></div>
+      </div>
+      <div class="sec-title" id="el-town-heading" style="margin-top:6px;">臺中市轄區列表（點擊切換）</div>
+      <div class="town-box">
+        <div class="pill-grid" id="el-district-pills"></div>
+      </div>
 
       <div class="sec-title">或輸入自訂經緯度座標（WGS84）</div>
       <div class="coord-form">
@@ -1055,26 +1231,176 @@
          Pure ES5 Controller for iOS 12.5.8 WebKit 605 & 1 GB RAM
          ========================================================= */
 
-      var DISTRICTS = [
-        { id: 'central', name: '臺中市區', lat: 24.1475, lon: 120.6759 },
-        { id: 'xitun',   name: '臺中・西屯區', lat: 24.1687, lon: 120.6569 },
-        { id: 'nantun',  name: '臺中・南屯區', lat: 24.1377, lon: 120.6424 },
-        { id: 'beitun',  name: '臺中・北屯區', lat: 24.1840, lon: 120.7362 },
-        { id: 'dali',    name: '臺中・大里區', lat: 24.1003, lon: 120.6852 },
-        { id: 'fengyuan',name: '臺中・豐原區', lat: 24.2559, lon: 120.7130 }
+      /* Complete Taiwan 22 Counties/Cities & 368 Townships/Districts (Official Names & 3-Digit Postal Codes) */
+      var TW_COUNTIES = [
+        { code: 'KLU', name: '基隆市', reg: 'N', lat: 25.1333, lon: 121.7405, towns: '仁愛區:200,信義區:201,中正區:202,中山區:203,安樂區:204,暖暖區:205,七堵區:206' },
+        { code: 'TPE', name: '臺北市', reg: 'N', lat: 25.0377, lon: 121.5149, towns: '中正區:100,大同區:103,中山區:104,松山區:105,大安區:106,萬華區:108,信義區:110,士林區:111,北投區:112,內湖區:114,南港區:115,文山區:116' },
+        { code: 'NWT', name: '新北市', reg: 'N', lat: 25.0107, lon: 121.4489, towns: '萬里區:207,金山區:208,板橋區:220,汐止區:221,深坑區:222,石碇區:223,瑞芳區:224,平溪區:226,雙溪區:227,貢寮區:228,新店區:231,坪林區:232,烏來區:233,永和區:234,中和區:235,土城區:236,三峽區:237,樹林區:238,鶯歌區:239,三重區:241,新莊區:242,泰山區:243,林口區:244,蘆洲區:247,五股區:248,八里區:249,淡水區:251,三芝區:252,石門區:253' },
+        { code: 'TYN', name: '桃園市', reg: 'N', lat: 24.9777, lon: 121.2564, towns: '中壢區:320,平鎮區:324,龍潭區:325,楊梅區:326,新屋區:327,觀音區:328,桃園區:330,龜山區:333,八德區:334,大溪區:335,復興區:336,大園區:337,蘆竹區:338' },
+        { code: 'HSC', name: '新竹市', reg: 'N', lat: 24.8040, lon: 120.9647, towns: '東區:300,北區:300,香山區:300' },
+        { code: 'HSQ', name: '新竹縣', reg: 'N', lat: 24.8286, lon: 121.0146, towns: '竹北市:302,湖口鄉:303,新豐鄉:304,新埔鎮:305,關西鎮:306,芎林鄉:307,寶山鄉:308,竹東鎮:310,五峰鄉:311,橫山鄉:312,尖石鄉:313,北埔鄉:314,峨眉鄉:315' },
+        { code: 'ILA', name: '宜蘭縣', reg: 'N', lat: 24.7640, lon: 121.7565, towns: '宜蘭市:260,頭城鎮:261,礁溪鄉:262,壯圍鄉:263,員山鄉:264,羅東鎮:265,三星鄉:266,大同鄉:267,五結鄉:268,冬山鄉:269,蘇澳鎮:270,南澳鄉:272' },
+        { code: 'MIA', name: '苗栗縣', reg: 'C', lat: 24.5500, lon: 120.8167, towns: '竹南鎮:350,頭份市:351,三灣鄉:352,南庄鄉:353,獅潭鄉:354,後龍鎮:356,通霄鎮:357,苑裡鎮:358,苗栗市:360,造橋鄉:361,頭屋鄉:362,公館鄉:363,大湖鄉:364,泰安鄉:365,銅鑼鄉:366,三義鄉:367,西湖鄉:368,卓蘭鎮:369' },
+        { code: 'TXG', name: '臺中市', reg: 'C', lat: 24.1457, lon: 120.6841, towns: '中區:400,東區:401,南區:402,西區:403,北區:404,北屯區:406,西屯區:407,南屯區:408,太平區:411,大里區:412,霧峰區:413,烏日區:414,豐原區:420,后里區:421,石岡區:422,東勢區:423,和平區:424,新社區:426,潭子區:427,大雅區:428,神岡區:429,大肚區:432,沙鹿區:433,龍井區:434,梧棲區:435,清水區:436,大甲區:437,外埔區:438,大安區:439' },
+        { code: 'CHA', name: '彰化縣', reg: 'C', lat: 24.0667, lon: 120.5333, towns: '彰化市:500,芬園鄉:502,花壇鄉:503,秀水鄉:504,鹿港鎮:505,福興鄉:506,線西鄉:507,和美鎮:508,伸港鄉:509,員林市:510,社頭鄉:511,永靖鄉:512,埔心鄉:513,溪湖鎮:514,大村鄉:515,埔鹽鄉:516,田中鎮:520,北斗鎮:521,田尾鄉:522,埤頭鄉:523,溪州鄉:524,竹塘鄉:525,二林鎮:526,大城鄉:527,芳苑鄉:528,二水鄉:530' },
+        { code: 'NAN', name: '南投縣', reg: 'C', lat: 23.9000, lon: 120.6833, towns: '南投市:540,中寮鄉:541,草屯鎮:542,國姓鄉:544,埔里鎮:545,仁愛鄉:546,名間鄉:551,集集鎮:552,水里鄉:553,魚池鄉:555,信義鄉:556,竹山鎮:557,鹿谷鄉:558' },
+        { code: 'YUN', name: '雲林縣', reg: 'C', lat: 23.7000, lon: 120.5333, towns: '斗南鎮:630,大埤鄉:631,虎尾鎮:632,土庫鎮:633,褒忠鄉:634,東勢鄉:635,臺西鄉:636,崙背鄉:637,麥寮鄉:638,斗六市:640,林內鄉:643,古坑鄉:646,莿桐鄉:647,西螺鎮:648,二崙鄉:649,北港鎮:651,水林鄉:652,口湖鄉:653,四湖鄉:654,元長鄉:655' },
+        { code: 'CYI', name: '嘉義市', reg: 'S', lat: 23.4959, lon: 120.4329, towns: '東區:600,西區:600' },
+        { code: 'CYQ', name: '嘉義縣', reg: 'S', lat: 23.4589, lon: 120.5740, towns: '番路鄉:602,梅山鄉:603,竹崎鄉:604,阿里山鄉:605,中埔鄉:606,大埔鄉:607,水上鄉:608,鹿草鄉:611,太保市:612,朴子市:613,東石鄉:614,六腳鄉:615,新港鄉:616,民雄鄉:621,大林鎮:622,溪口鄉:623,義竹鄉:624,布袋鎮:625' },
+        { code: 'TNN', name: '臺南市', reg: 'S', lat: 22.9933, lon: 120.2049, towns: '中西區:700,東區:701,南區:702,北區:704,安平區:708,安南區:709,永康區:710,歸仁區:711,新化區:712,左鎮區:713,玉井區:714,楠西區:715,南化區:716,仁德區:717,關廟區:718,龍崎區:719,官田區:720,麻豆區:721,佳里區:722,西港區:723,七股區:724,將軍區:725,學甲區:726,北門區:727,新營區:730,後壁區:731,白河區:732,東山區:733,六甲區:734,下營區:735,柳營區:736,鹽水區:737,善化區:741,大內區:742,山上區:743,新市區:744,安定區:745' },
+        { code: 'KHH', name: '高雄市', reg: 'S', lat: 22.6333, lon: 120.2833, towns: '新興區:800,前金區:801,苓雅區:802,鹽埕區:803,鼓山區:804,旗津區:805,前鎮區:806,三民區:807,楠梓區:811,小港區:812,左營區:813,仁武區:814,大社區:815,岡山區:820,路竹區:821,阿蓮區:822,田寮區:823,燕巢區:824,橋頭區:825,梓官區:826,彌陀區:827,永安區:828,湖內區:829,鳳山區:830,大寮區:831,林園區:832,鳥松區:833,大樹區:840,旗山區:842,美濃區:843,六龜區:844,內門區:845,杉林區:846,甲仙區:847,桃源區:848,那瑪夏區:849,茂林區:851,茄萣區:852' },
+        { code: 'PIF', name: '屏東縣', reg: 'S', lat: 22.6500, lon: 120.4833, towns: '屏東市:900,三地門鄉:901,霧臺鄉:902,瑪家鄉:903,九如鄉:904,里港鄉:905,高樹鄉:906,鹽埔鄉:907,長治鄉:908,麟洛鄉:909,竹田鄉:911,內埔鄉:912,萬丹鄉:913,潮州鎮:920,泰武鄉:921,來義鄉:922,萬巒鄉:923,崁頂鄉:924,新埤鄉:925,南州鄉:926,林邊鄉:927,東港鎮:928,琉球鄉:929,佳冬鄉:931,新園鄉:932,枋寮鄉:940,枋山鄉:941,春日鄉:942,獅子鄉:943,車城鄉:944,牡丹鄉:945,恆春鎮:946,滿州鄉:947' },
+        { code: 'HUN', name: '花蓮縣', reg: 'E', lat: 23.9751, lon: 121.6133, towns: '花蓮市:970,新城鄉:971,秀林鄉:972,吉安鄉:973,壽豐鄉:974,鳳林鎮:975,光復鄉:976,豐濱鄉:977,瑞穗鄉:978,萬榮鄉:979,玉里鎮:981,卓溪鄉:982,富里鄉:983' },
+        { code: 'TTT', name: '臺東縣', reg: 'E', lat: 22.7522, lon: 121.1546, towns: '臺東市:950,綠島鄉:951,蘭嶼鄉:952,延平鄉:953,卑南鄉:954,鹿野鄉:955,關山鎮:956,海端鄉:957,池上鄉:958,東河鄉:959,成功鎮:961,長濱鄉:962,太麻里鄉:963,金峰鄉:964,大武鄉:965,達仁鄉:966' },
+        { code: 'PEN', name: '澎湖縣', reg: 'E', lat: 23.5655, lon: 119.5631, towns: '馬公市:880,西嶼鄉:881,望安鄉:882,七美鄉:883,白沙鄉:884,湖西鄉:885' },
+        { code: 'KIN', name: '金門縣', reg: 'E', lat: 24.4073, lon: 118.2893, towns: '金沙鎮:890,金湖鎮:891,金寧鄉:892,金城鎮:893,烈嶼鄉:894,烏坵鄉:896' },
+        { code: 'LIE', name: '連江縣', reg: 'E', lat: 26.1695, lon: 119.9232, towns: '南竿鄉:209,北竿鄉:210,莒光鄉:211,東引鄉:212' }
+      ];
+
+      /* CWA & Government-Verified Township Station Coordinates */
+      var VERIFIED_TOWN_COORDS = {
+        '基隆市_仁愛區': [25.1333, 121.7405],
+        '基隆市_中正區': [25.1448, 121.7917],
+        '基隆市_安樂區': [25.1667, 121.7070],
+        '基隆市_暖暖區': [25.0957, 121.7403],
+        '基隆市_七堵區': [25.0948, 121.7171],
+        '臺北市_中正區': [25.0377, 121.5149],
+        '臺北市_大同區': [25.0500, 121.5167],
+        '臺北市_中山區': [25.0667, 121.5333],
+        '臺北市_松山區': [25.0487, 121.5504],
+        '臺北市_大安區': [25.0333, 121.5333],
+        '臺北市_信義區': [25.0378, 121.5646],
+        '臺北市_士林區': [25.0964, 121.5165],
+        '臺北市_北投區': [25.1156, 121.5131],
+        '臺北市_內湖區': [25.0794, 121.5755],
+        '臺北市_南港區': [25.0500, 121.6167],
+        '臺北市_文山區': [25.0024, 121.5757],
+        '新北市_萬里區': [25.1659, 121.6330],
+        '新北市_金山區': [25.2236, 121.6440],
+        '新北市_板橋區': [25.0107, 121.4489],
+        '新北市_汐止區': [25.0669, 121.6588],
+        '新北市_深坑區': [25.0027, 121.6283],
+        '新北市_石碇區': [24.9940, 121.6629],
+        '新北市_瑞芳區': [25.1237, 121.8622],
+        '新北市_雙溪區': [25.0360, 121.8642],
+        '新北市_貢寮區': [25.0552, 121.9253],
+        '新北市_新店區': [24.9592, 121.5252],
+        '新北市_坪林區': [24.9382, 121.7098],
+        '新北市_烏來區': [24.8482, 121.5980],
+        '新北市_永和區': [25.0113, 121.5081],
+        '新北市_中和區': [24.9916, 121.4918],
+        '新北市_土城區': [24.9732, 121.4452],
+        '新北市_三峽區': [24.9350, 121.3670],
+        '新北市_樹林區': [24.9749, 121.4020],
+        '新北市_鶯歌區': [24.9515, 121.3463],
+        '新北市_三重區': [25.0573, 121.5006],
+        '新北市_新莊區': [25.0515, 121.4468],
+        '新北市_林口區': [25.0722, 121.3808],
+        '新北市_蘆洲區': [25.0866, 121.4723],
+        '新北市_五股區': [25.0745, 121.4273],
+        '新北市_八里區': [25.1502, 121.4039],
+        '新北市_淡水區': [25.1649, 121.4489],
+        '新北市_三芝區': [25.2698, 121.4886],
+        '新北市_石門區': [25.2831, 121.5191],
+        '桃園市_中壢區': [24.9777, 121.2564],
+        '桃園市_平鎮區': [24.8975, 121.2146],
+        '桃園市_龍潭區': [24.8701, 121.2214],
+        '桃園市_楊梅區': [24.9124, 121.1430],
+        '桃園市_新屋區': [25.0067, 121.0475],
+        '桃園市_龜山區': [25.0285, 121.3866],
+        '桃園市_八德區': [24.9287, 121.2833],
+        '桃園市_大溪區': [24.8829, 121.2655],
+        '桃園市_復興區': [24.8202, 121.3523],
+        '桃園市_大園區': [25.1127, 121.2398],
+        '桃園市_蘆竹區': [25.0843, 121.2658],
+        '新竹縣_竹北市': [24.8286, 121.0146],
+        '宜蘭縣_宜蘭市': [24.7640, 121.7565],
+        '苗栗縣_造橋鄉': [24.6486, 120.8318],
+        '臺中市_北區':   [24.1457, 120.6841],
+        '臺中市_北屯區': [24.1840, 120.7362],
+        '臺中市_西屯區': [24.1687, 120.6569],
+        '臺中市_南屯區': [24.1377, 120.6424],
+        '臺中市_大里區': [24.1003, 120.6852],
+        '臺中市_豐原區': [24.2559, 120.7130],
+        '臺中市_和平區': [24.1667, 120.8833],
+        '臺中市_大肚區': [24.1500, 120.5333],
+        '臺中市_烏日區': [24.1000, 120.6167],
+        '臺中市_新社區': [24.2500, 120.8000],
+        '彰化縣_田中鎮': [23.8738, 120.5813],
+        '南投縣_魚池鄉': [23.8813, 120.9081],
+        '南投縣_信義鄉': [23.4872, 120.9594],
+        '雲林縣_古坑鄉': [23.6335, 120.5519],
+        '嘉義市_西區':   [23.4959, 120.4329],
+        '嘉義縣_阿里山鄉': [23.5082, 120.8132],
+        '臺南市_中西區': [22.9933, 120.2049],
+        '臺南市_永康區': [23.0384, 120.2367],
+        '高雄市_楠梓區': [22.7304, 120.3125],
+        '屏東縣_恆春鎮': [22.0039, 120.7463],
+        '屏東縣_琉球鄉': [22.3333, 120.3500],
+        '花蓮縣_花蓮市': [23.9751, 121.6133],
+        '臺東縣_臺東市': [22.7522, 121.1546],
+        '臺東縣_綠島鄉': [22.5833, 121.4667],
+        '臺東縣_蘭嶼鄉': [22.0369, 121.5584],
+        '臺東縣_成功鎮': [23.0975, 121.3734],
+        '臺東縣_大武鄉': [22.3557, 120.9037],
+        '澎湖縣_馬公市': [23.5655, 119.5631],
+        '澎湖縣_望安鄉': [23.2573, 119.6676],
+        '金門縣_金城鎮': [24.4073, 118.2893],
+        '連江縣_南竿鄉': [26.1695, 119.9232],
+        '連江縣_東引鄉': [26.3167, 120.5333]
+      };
+
+      /* Parse compact towns string into structured array once */
+      var ALL_TOWNS = [];
+      (function () {
+        var cIdx, cObj, parts, pIdx, kv;
+        for (cIdx = 0; cIdx < TW_COUNTIES.length; cIdx++) {
+          cObj = TW_COUNTIES[cIdx];
+          cObj.list = [];
+          parts = cObj.towns.split(',');
+          for (pIdx = 0; pIdx < parts.length; pIdx++) {
+            kv = parts[pIdx].split(':');
+            var item = {
+              id: cObj.name + '_' + kv[0],
+              countyCode: cObj.code,
+              countyName: cObj.name,
+              townName: kv[0],
+              zip: kv[1] || '',
+              countyLat: cObj.lat,
+              countyLon: cObj.lon
+            };
+            cObj.list.push(item);
+            ALL_TOWNS.push(item);
+          }
+        }
+      })();
+
+      var LEGACY_LOC_MAP = [
+        { id: 'central',  target: '臺中市_北區',   name: '臺中市・北區' },
+        { id: 'xitun',    target: '臺中市_西屯區', name: '臺中市・西屯區' },
+        { id: 'nantun',   target: '臺中市_南屯區', name: '臺中市・南屯區' },
+        { id: 'beitun',   target: '臺中市_北屯區', name: '臺中市・北屯區' },
+        { id: 'dali',     target: '臺中市_大里區', name: '臺中市・大里區' },
+        { id: 'fengyuan', target: '臺中市_豐原區', name: '臺中市・豐原區' }
       ];
 
       var WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
 
       var state = {
-        locId: 'central',
-        locName: '臺中市區',
-        lat: 24.1475,
-        lon: 120.6759,
+        locId: '臺中市_北屯區',
+        locName: '臺中市・北屯區',
+        selectedCounty: '臺中市',
+        regionFilter: 'all',
+        searchQuery: '',
+        geoCache: {},
+        lat: 24.1840,
+        lon: 120.7362,
         unit: 'C',
         nightMode: 'auto', /* 'auto' | 'on' | 'off' */
         dimOpacity: 0.55,
         activeTab: 'hourly',
+        selectedHourlyIdx: 0,
+        selectedDailyIdx: 0,
         isFetching: false,
         lastSyncText: '',
         pixelShiftStep: 0,
@@ -1126,7 +1452,7 @@
       }
 
       function loadSavedPrefs() {
-        var saved = safeGetStorage('tc_ipad_weather_v1');
+        var saved = safeGetStorage('tc_ipad_weather_v2');
         if (!saved) {
           seedFallbackForecast();
           return;
@@ -1136,6 +1462,23 @@
           if (obj && typeof obj === 'object') {
             if (obj.locId) state.locId = String(obj.locId);
             if (obj.locName) state.locName = String(obj.locName);
+            var mIdx;
+            for (mIdx = 0; mIdx < LEGACY_LOC_MAP.length; mIdx++) {
+              if (state.locId === LEGACY_LOC_MAP[mIdx].id) {
+                state.locId = LEGACY_LOC_MAP[mIdx].target;
+                state.locName = LEGACY_LOC_MAP[mIdx].name;
+                state.selectedCounty = '臺中市';
+                break;
+              }
+            }
+            if (obj.selectedCounty) state.selectedCounty = String(obj.selectedCounty);
+            var cachedGeo = safeGetStorage('tc_geo_cache_v1');
+            if (cachedGeo) {
+              try {
+                var parsedGeo = JSON.parse(cachedGeo);
+                if (parsedGeo && typeof parsedGeo === 'object') state.geoCache = parsedGeo;
+              } catch (e2) {}
+            }
             if (typeof obj.lat === 'number' && !isNaN(obj.lat)) state.lat = obj.lat;
             if (typeof obj.lon === 'number' && !isNaN(obj.lon)) state.lon = obj.lon;
             if (obj.unit === 'F' || obj.unit === 'C') state.unit = obj.unit;
@@ -1154,19 +1497,31 @@
         var payload = JSON.stringify({
           locId: state.locId,
           locName: state.locName,
+          selectedCounty: state.selectedCounty,
           lat: state.lat,
           lon: state.lon,
           unit: state.unit,
           nightMode: state.nightMode,
           dimOpacity: state.dimOpacity
         });
-        safeSetStorage('tc_ipad_weather_v1', payload);
+        safeSetStorage('tc_ipad_weather_v2', payload);
       }
 
       function getTaiwanDate() {
-        var now = getTaiwanDate();
-        var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        var rawNow = new Date();
+        var utcMs = rawNow.getTime() + rawNow.getTimezoneOffset() * 60000;
         return new Date(utcMs + 8 * 3600000);
+      }
+
+      function findAttrTarget(el, attrName, rootEl) {
+        var cur = el;
+        while (cur && cur !== rootEl && cur !== document) {
+          if (cur.nodeType === 1 && cur.getAttribute && cur.getAttribute(attrName) !== null) {
+            return cur;
+          }
+          cur = cur.parentNode;
+        }
+        return null;
       }
 
       /* Grounded Taichung December climate baseline before XHR resolves */
@@ -1405,6 +1760,7 @@
         if (quickLbl && quickLbl.textContent !== btnText) {
           quickLbl.textContent = btnText;
         }
+        renderTempTrendChart();
       }
 
       function tickClock() {
@@ -1564,6 +1920,259 @@
         syncModalSelections();
       }
 
+      /* Smooth cubic Bezier SVG path builder (Pure ES5, zero NaN) */
+      function buildSmoothPath(pts) {
+        if (!pts || !pts.length) return '';
+        if (pts.length === 1) return 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+        var d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+        var i, p0, p1, p2, p3, cp1x, cp1y, cp2x, cp2y;
+        var tension = 0.22;
+        for (i = 0; i < pts.length - 1; i++) {
+          p0 = pts[i === 0 ? 0 : i - 1];
+          p1 = pts[i];
+          p2 = pts[i + 1];
+          p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+          cp1x = p1.x + (p2.x - p0.x) * tension;
+          cp1y = p1.y + (p2.y - p0.y) * tension;
+          cp2x = p2.x - (p3.x - p1.x) * tension;
+          cp2y = p2.y - (p3.y - p1.y) * tension;
+          d += ' C ' + cp1x.toFixed(1) + ' ' + cp1y.toFixed(1) + ', ' +
+               cp2x.toFixed(1) + ' ' + cp2y.toFixed(1) + ', ' +
+               p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+        }
+        return d;
+      }
+
+      function renderTempTrendChart() {
+        var svgHolder = document.getElementById('el-trend-svg');
+        var legendEl = document.getElementById('el-trend-legend');
+        var focusEl = document.getElementById('el-trend-focus');
+        if (!svgHolder) return;
+
+        var W = 960;
+        var H = 98;
+        var topPad = 24;
+        var botPad = 14;
+        var plotH = H - topPad - botPad;
+        var isNight = document.body.className.indexOf('night-active') !== -1;
+        var i;
+
+        if (state.activeTab === 'hourly') {
+          var hArr = state.weather.hourly || [];
+          if (!hArr.length) {
+            svgHolder.innerHTML = '';
+            return;
+          }
+          var n = hArr.length;
+          var vals = [];
+          var minV = 9999, maxV = -9999;
+          var minIdx = 0, maxIdx = 0;
+          for (i = 0; i < n; i++) {
+            var v = state.unit === 'F' ? (hArr[i].tempC * 9 / 5 + 32) : hArr[i].tempC;
+            if (typeof v !== 'number' || isNaN(v)) v = 18;
+            vals.push(v);
+            if (v < minV) { minV = v; minIdx = i; }
+            if (v > maxV) { maxV = v; maxIdx = i; }
+          }
+
+          var span = maxV - minV;
+          var padRange = span < 2.0 ? 1.5 : span * 0.22;
+          var yMin = minV - padRange;
+          var yMax = maxV + padRange;
+          var denom = (yMax - yMin) || 1;
+
+          var colW = W / n;
+          var pts = [];
+          for (i = 0; i < n; i++) {
+            var cx = (i + 0.5) * colW;
+            var cy = topPad + (1 - (vals[i] - yMin) / denom) * plotH;
+            pts.push({ x: cx, y: cy, val: vals[i], item: hArr[i], idx: i });
+          }
+
+          var selIdx = state.selectedHourlyIdx;
+          if (selIdx < 0 || selIdx >= n) selIdx = 0;
+
+          var lineColor = isNight ? '#f59e0b' : '#38bdf8';
+          var gradTop = isNight ? '#f59e0b' : '#38bdf8';
+          var curveD = buildSmoothPath(pts);
+          var areaD = curveD + ' L ' + pts[n - 1].x.toFixed(1) + ' ' + (H - 6) +
+                      ' L ' + pts[0].x.toFixed(1) + ' ' + (H - 6) + ' Z';
+
+          var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">';
+          svg += '<defs>' +
+            '<linearGradient id="hrTempGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="' + gradTop + '" stop-opacity="0.32"/>' +
+            '<stop offset="100%" stop-color="' + gradTop + '" stop-opacity="0.0"/>' +
+            '</linearGradient></defs>';
+
+          /* Horizontal reference hairlines */
+          svg += '<line x1="20" y1="' + topPad + '" x2="' + (W - 20) + '" y2="' + topPad + '" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>';
+          svg += '<line x1="20" y1="' + (topPad + plotH * 0.5).toFixed(1) + '" x2="' + (W - 20) + '" y2="' + (topPad + plotH * 0.5).toFixed(1) + '" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>';
+          svg += '<line x1="20" y1="' + (H - 6) + '" x2="' + (W - 20) + '" y2="' + (H - 6) + '" stroke="#1e293b" stroke-width="1"/>';
+
+          /* Subtle rain-probability baseline bars aligned with each column */
+          for (i = 0; i < n; i++) {
+            var rp = Math.max(0, Math.min(100, Math.round(pts[i].item.rainProb || 0)));
+            if (rp > 0) {
+              var barH = Math.max(3, (rp / 100) * 26);
+              var barW = Math.min(44, colW * 0.36);
+              svg += '<rect x="' + (pts[i].x - barW / 2).toFixed(1) + '" y="' + (H - 6 - barH).toFixed(1) +
+                '" width="' + barW.toFixed(1) + '" height="' + barH.toFixed(1) +
+                '" rx="3" fill="#0284c7" fill-opacity="0.30"/>';
+            }
+            /* Vertical alignment guide to card below */
+            svg += '<line x1="' + pts[i].x.toFixed(1) + '" y1="' + pts[i].y.toFixed(1) +
+              '" x2="' + pts[i].x.toFixed(1) + '" y2="' + (H - 6) +
+              '" stroke="' + (i === selIdx ? '#fbbf24' : '#334155') + '" stroke-width="' + (i === selIdx ? '1.6' : '1') + '" stroke-dasharray="2 3"/>';
+          }
+
+          /* Area fill & smooth temperature curve */
+          svg += '<path d="' + areaD + '" fill="url(#hrTempGrad)" stroke="none"/>';
+          svg += '<path d="' + curveD + '" fill="none" stroke="' + lineColor + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+
+          /* Data nodes, labels & wide invisible tap targets */
+          for (i = 0; i < n; i++) {
+            var p = pts[i];
+            var isSel = (i === selIdx);
+            var isPeak = (i === maxIdx && span >= 0.4);
+            var isLow = (i === minIdx && span >= 0.4 && minIdx !== maxIdx);
+            var dotFill = isSel ? '#fbbf24' : (isPeak ? '#fb923c' : (isLow ? '#7dd3fc' : '#ffffff'));
+            var lblColor = isSel ? '#fde047' : (isPeak ? '#fdba74' : (isLow ? '#bae6fd' : '#e2e8f0'));
+
+            if (isSel) {
+              svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="10" fill="#fbbf24" fill-opacity="0.24"/>';
+            }
+            svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (isSel ? '5.5' : '4.2') +
+              '" fill="' + dotFill + '" stroke="#0b1222" stroke-width="2"/>';
+
+            var lblText = p.val.toFixed(1) + '°';
+            svg += '<text x="' + p.x.toFixed(1) + '" y="' + Math.max(14, p.y - 11).toFixed(1) +
+              '" text-anchor="middle" fill="' + lblColor + '" font-size="13" font-weight="700" font-family="-apple-system, sans-serif">' +
+              lblText + '</text>';
+
+            /* Interactive hit box for iPad finger tap */
+            svg += '<rect x="' + (i * colW).toFixed(1) + '" y="0" width="' + colW.toFixed(1) + '" height="' + H +
+              '" fill="#000000" fill-opacity="0" style="cursor:pointer;" data-chart-idx="' + i + '"/>';
+          }
+          svg += '</svg>';
+          svgHolder.innerHTML = svg;
+
+          if (legendEl) {
+            legendEl.innerHTML =
+              '<span class="trend-legend-item"><span class="legend-dot" style="background-color:' + lineColor + ';"></span>24 小時溫度曲線 (°' + state.unit + ')</span>' +
+              '<span class="trend-legend-item"><span class="legend-dot" style="background-color:#0284c7;"></span>底部淺藍柱：降雨機率</span>' +
+              '<span>區間 ' + minV.toFixed(1) + '° ~ ' + maxV.toFixed(1) + '°（溫差 ' + (maxV - minV).toFixed(1) + '°）</span>';
+          }
+          if (focusEl && pts[selIdx]) {
+            var st = pts[selIdx].item;
+            var aqiTxt = (typeof st.aqi === 'number' && !isNaN(st.aqi)) ? ('・AQI ' + Math.round(st.aqi)) : '';
+            focusEl.textContent = st.label + '：' + pts[selIdx].val.toFixed(1) + '°' + state.unit +
+              '・降雨 ' + Math.round(st.rainProb || 0) + '%' + aqiTxt;
+          }
+        } else {
+          /* 5-Day Dual High / Low Temperature Trend Chart */
+          var dArr = state.weather.daily || [];
+          if (!dArr.length) {
+            svgHolder.innerHTML = '';
+            return;
+          }
+          var dn = dArr.length;
+          var highs = [], lows = [];
+          var dMin = 9999, dMax = -9999;
+          for (i = 0; i < dn; i++) {
+            var hi = state.unit === 'F' ? (dArr[i].maxC * 9 / 5 + 32) : dArr[i].maxC;
+            var lo = state.unit === 'F' ? (dArr[i].minC * 9 / 5 + 32) : dArr[i].minC;
+            if (typeof hi !== 'number' || isNaN(hi)) hi = 21;
+            if (typeof lo !== 'number' || isNaN(lo)) lo = 16;
+            highs.push(hi);
+            lows.push(lo);
+            if (lo < dMin) dMin = lo;
+            if (hi > dMax) dMax = hi;
+          }
+
+          var dSpan = dMax - dMin;
+          var dPad = dSpan < 2.5 ? 2.0 : dSpan * 0.28;
+          var dyMin = dMin - dPad;
+          var dyMax = dMax + dPad;
+          var dDenom = (dyMax - dyMin) || 1;
+          var dColW = W / dn;
+          var hiPts = [], loPts = [];
+          var dTopPad = 21;
+          var dBotPad = 21;
+          var dPlotH = H - dTopPad - dBotPad;
+
+          for (i = 0; i < dn; i++) {
+            var dcx = (i + 0.5) * dColW;
+            var hcy = dTopPad + (1 - (highs[i] - dyMin) / dDenom) * dPlotH;
+            var lcy = dTopPad + (1 - (lows[i] - dyMin) / dDenom) * dPlotH;
+            hiPts.push({ x: dcx, y: hcy, val: highs[i] });
+            loPts.push({ x: dcx, y: lcy, val: lows[i] });
+          }
+
+          var selD = state.selectedDailyIdx;
+          if (selD < 0 || selD >= dn) selD = 0;
+
+          var hiCurve = buildSmoothPath(hiPts);
+          var loCurve = buildSmoothPath(loPts);
+          var revLo = [];
+          for (i = dn - 1; i >= 0; i--) revLo.push(loPts[i]);
+          var bandD = hiCurve + ' L ' + loPts[dn - 1].x.toFixed(1) + ' ' + loPts[dn - 1].y.toFixed(1) +
+                      buildSmoothPath(revLo).replace(/^M [^C]+/, '') + ' Z';
+
+          var dSvg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">';
+          dSvg += '<line x1="20" y1="' + dTopPad + '" x2="' + (W - 20) + '" y2="' + dTopPad + '" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>';
+          dSvg += '<line x1="20" y1="' + (H - dBotPad) + '" x2="' + (W - 20) + '" y2="' + (H - dBotPad) + '" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>';
+
+          /* Shaded diurnal range band between High & Low */
+          dSvg += '<path d="' + bandD + '" fill="#38bdf8" fill-opacity="0.12" stroke="none"/>';
+
+          for (i = 0; i < dn; i++) {
+            dSvg += '<line x1="' + hiPts[i].x.toFixed(1) + '" y1="' + hiPts[i].y.toFixed(1) +
+              '" x2="' + loPts[i].x.toFixed(1) + '" y2="' + loPts[i].y.toFixed(1) +
+              '" stroke="' + (i === selD ? '#fde047' : '#334155') + '" stroke-width="1.5" stroke-dasharray="2 3"/>';
+          }
+
+          dSvg += '<path d="' + hiCurve + '" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>';
+          dSvg += '<path d="' + loCurve + '" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>';
+
+          for (i = 0; i < dn; i++) {
+            var hp = hiPts[i], lp = loPts[i];
+            var dSelected = (i === selD);
+            if (dSelected) {
+              dSvg += '<circle cx="' + hp.x.toFixed(1) + '" cy="' + hp.y.toFixed(1) + '" r="9" fill="#fbbf24" fill-opacity="0.25"/>';
+              dSvg += '<circle cx="' + lp.x.toFixed(1) + '" cy="' + lp.y.toFixed(1) + '" r="9" fill="#38bdf8" fill-opacity="0.25"/>';
+            }
+            dSvg += '<circle cx="' + hp.x.toFixed(1) + '" cy="' + hp.y.toFixed(1) + '" r="' + (dSelected ? '5.2' : '4.2') + '" fill="#fbbf24" stroke="#0b1222" stroke-width="2"/>';
+            dSvg += '<circle cx="' + lp.x.toFixed(1) + '" cy="' + lp.y.toFixed(1) + '" r="' + (dSelected ? '5.2' : '4.2') + '" fill="#38bdf8" stroke="#0b1222" stroke-width="2"/>';
+
+            dSvg += '<text x="' + hp.x.toFixed(1) + '" y="' + Math.max(13, hp.y - 9).toFixed(1) +
+              '" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700" font-family="-apple-system, sans-serif">' +
+              Math.round(hp.val) + '°</text>';
+            dSvg += '<text x="' + lp.x.toFixed(1) + '" y="' + Math.min(H - 4, lp.y + 18).toFixed(1) +
+              '" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="700" font-family="-apple-system, sans-serif">' +
+              Math.round(lp.val) + '°</text>';
+
+            dSvg += '<rect x="' + (i * dColW).toFixed(1) + '" y="0" width="' + dColW.toFixed(1) + '" height="' + H +
+              '" fill="#000000" fill-opacity="0" style="cursor:pointer;" data-chart-idx="' + i + '"/>';
+          }
+          dSvg += '</svg>';
+          svgHolder.innerHTML = dSvg;
+
+          if (legendEl) {
+            legendEl.innerHTML =
+              '<span class="trend-legend-item"><span class="legend-dot" style="background-color:#fbbf24;"></span>每日最高溫</span>' +
+              '<span class="trend-legend-item"><span class="legend-dot" style="background-color:#38bdf8;"></span>每日最低溫</span>' +
+              '<span>5 日氣溫範圍 ' + Math.round(dMin) + '° ~ ' + Math.round(dMax) + '°</span>';
+          }
+          if (focusEl && dArr[selD]) {
+            var di = dArr[selD];
+            var dw = getWmoInfo(di.code, 1);
+            focusEl.textContent = di.label + '（' + dw.text + '）：最高 ' + Math.round(highs[selD]) + '° / 最低 ' +
+              Math.round(lows[selD]) + '°・降雨機率 ' + Math.round(di.rainProb || 0) + '%';
+          }
+        }
+      }
+
       function renderForecastStrips() {
         var hourlyContainer = document.getElementById('el-hourly-row');
         var dailyContainer = document.getElementById('el-daily-row');
@@ -1579,8 +2188,9 @@
               aTheme = getAqiTheme(item.aqi);
               aqiBadgeHtml = '<span class="slot-aqi-tag" style="background-color:' + aTheme.color + ';">AQI ' + Math.round(item.aqi) + '</span>';
             }
+            var hCardCls = 'slot-card' + (i === state.selectedHourlyIdx ? ' selected-slot' : (i === 0 ? ' now-slot' : ''));
             html += '<div class="slot-item-8">' +
-              '<div class="slot-card' + (i === 0 ? ' now-slot' : '') + '">' +
+              '<div class="' + hCardCls + '" data-slot-idx="' + i + '">' +
               '<div class="slot-time">' + item.label + '</div>' +
               '<div class="slot-icon">' + renderWeatherSvg(wInfo.kind) + '</div>' +
               '<div class="slot-temp">' + formatTempVal(item.tempC, 0) + '°</div>' +
@@ -1597,8 +2207,9 @@
           for (i = 0; i < dArr.length; i++) {
             item = dArr[i];
             wInfo = getWmoInfo(item.code, 1);
+            var dCardCls = 'slot-card' + (i === state.selectedDailyIdx ? ' selected-slot' : (i === 0 ? ' now-slot' : ''));
             dHtml += '<div class="slot-item-5">' +
-              '<div class="slot-card' + (i === 0 ? ' now-slot' : '') + '">' +
+              '<div class="' + dCardCls + '" data-slot-idx="' + i + '">' +
               '<div class="slot-time">' + item.label + '</div>' +
               '<div class="slot-icon">' + renderWeatherSvg(wInfo.kind) + '</div>' +
               '<div class="day-cond">' + wInfo.text + '</div>' +
@@ -1607,6 +2218,46 @@
               '</div></div>';
           }
           dailyContainer.innerHTML = dHtml;
+        }
+
+        var trendSvgEl = document.getElementById('el-trend-svg');
+        if (trendSvgEl) {
+          trendSvgEl.addEventListener('click', function (ev) {
+            var hit = findAttrTarget(ev.target || ev.srcElement, 'data-chart-idx', trendSvgEl);
+            if (!hit) return;
+            var idx = parseInt(hit.getAttribute('data-chart-idx'), 10);
+            if (!isNaN(idx)) {
+              if (state.activeTab === 'hourly') state.selectedHourlyIdx = idx;
+              else state.selectedDailyIdx = idx;
+              renderForecastStrips();
+            }
+          });
+        }
+
+        var hRowEl = document.getElementById('el-hourly-row');
+        if (hRowEl) {
+          hRowEl.addEventListener('click', function (ev) {
+            var card = findAttrTarget(ev.target || ev.srcElement, 'data-slot-idx', hRowEl);
+            if (!card) return;
+            var idx = parseInt(card.getAttribute('data-slot-idx'), 10);
+            if (!isNaN(idx)) {
+              state.selectedHourlyIdx = idx;
+              renderForecastStrips();
+            }
+          });
+        }
+
+        var dRowEl = document.getElementById('el-daily-row');
+        if (dRowEl) {
+          dRowEl.addEventListener('click', function (ev) {
+            var card = findAttrTarget(ev.target || ev.srcElement, 'data-slot-idx', dRowEl);
+            if (!card) return;
+            var idx = parseInt(card.getAttribute('data-slot-idx'), 10);
+            if (!isNaN(idx)) {
+              state.selectedDailyIdx = idx;
+              renderForecastStrips();
+            }
+          });
         }
 
         var tabH = document.getElementById('tab-hourly');
@@ -1622,6 +2273,7 @@
           if (tabH) tabH.className = 'tab-btn';
           if (tabD) tabD.className = 'tab-btn active';
         }
+        renderTempTrendChart();
       }
 
       function setStatus(kind, msg) {
@@ -1864,48 +2516,250 @@
         });
       }
 
-      function buildDistrictPills() {
-        var wrap = document.getElementById('el-district-pills');
-        if (!wrap) return;
-        var html = '';
-        var i, d;
-        for (i = 0; i < DISTRICTS.length; i++) {
-          d = DISTRICTS[i];
-          html += '<button type="button" class="opt-btn" data-loc-idx="' + i + '">' + d.name + '</button>';
-        }
-        wrap.innerHTML = html;
+      function normTw(str) {
+        return String(str || '').replace(/台/g, '臺').replace(/\s+/g, '');
+      }
 
-        wrap.addEventListener('click', function (ev) {
-          var t = ev.target || ev.srcElement;
-          if (!t || !t.getAttribute) return;
-          var idxStr = t.getAttribute('data-loc-idx');
-          if (idxStr === null) return;
-          var idx = parseInt(idxStr, 10);
-          if (!isNaN(idx) && DISTRICTS[idx]) {
-            var chosen = DISTRICTS[idx];
-            state.locId = chosen.id;
-            state.locName = chosen.name;
-            state.lat = chosen.lat;
-            state.lon = chosen.lon;
-            savePrefs();
-            syncModalSelections();
-            closeModal();
-            fetchLiveAll(true);
+      function getCountyObj(countyName) {
+        var i;
+        for (i = 0; i < TW_COUNTIES.length; i++) {
+          if (TW_COUNTIES[i].name === countyName) return TW_COUNTIES[i];
+        }
+        return TW_COUNTIES[8]; /* Default 臺中市 */
+      }
+
+      /* Resolve exact township coordinates via verified CWA table -> localStorage -> Open-Meteo Geocoding API -> county CWA station */
+      function resolveTownCoords(townItem, callback) {
+        var key = townItem.id;
+        if (VERIFIED_TOWN_COORDS[key]) {
+          callback(VERIFIED_TOWN_COORDS[key][0], VERIFIED_TOWN_COORDS[key][1]);
+          return;
+        }
+        if (state.geoCache && state.geoCache[key] && state.geoCache[key].length === 2) {
+          callback(state.geoCache[key][0], state.geoCache[key][1]);
+          return;
+        }
+
+        var tName = townItem.townName;
+        /* Short directional districts (中區/東區/南區/西區/北區/中西區) sit right around the city core CWA station */
+        if (tName.length <= 2 || tName === '中西區') {
+          callback(townItem.countyLat, townItem.countyLon);
+          return;
+        }
+
+        var stripped = tName.replace(/[區鄉鎮市]$/, '');
+        var queryTerm = stripped.length >= 2 ? stripped : tName;
+        var geoUrl = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
+          encodeURIComponent(queryTerm) + '&count=20&language=zh&format=json&countryCode=TW';
+
+        xhrGetJson(geoUrl, function (err, data) {
+          if (!err && data && data.results && data.results.length > 0) {
+            var best = null;
+            var bestScore = -999;
+            var cNorm = normTw(townItem.countyName).replace(/[縣市]$/, '');
+            var i, r, dLat, dLon, distDeg, score, j, pList;
+
+            for (i = 0; i < data.results.length; i++) {
+              r = data.results[i];
+              if (typeof r.latitude !== 'number' || typeof r.longitude !== 'number') continue;
+              dLat = r.latitude - townItem.countyLat;
+              dLon = r.longitude - townItem.countyLon;
+              distDeg = Math.sqrt(dLat * dLat + dLon * dLon);
+              /* Reject homonyms far outside the selected county (> ~95 km) */
+              if (distDeg > 0.90) continue;
+
+              score = 20 - distDeg * 15;
+              var a1 = normTw(r.admin1 || '') + normTw(r.admin2 || '');
+              if (a1.indexOf(cNorm) !== -1) score += 50;
+              if (normTw(r.name || '').indexOf(normTw(stripped)) === 0) score += 25;
+              pList = r.postcodes || [];
+              for (j = 0; j < pList.length; j++) {
+                if (String(pList[j]).indexOf(townItem.zip) === 0) {
+                  score += 100;
+                  break;
+                }
+              }
+              if (score > bestScore) {
+                bestScore = score;
+                best = r;
+              }
+            }
+
+            if (best && bestScore >= 10) {
+              var latR = Math.round(best.latitude * 10000) / 10000;
+              var lonR = Math.round(best.longitude * 10000) / 10000;
+              state.geoCache[key] = [latR, lonR];
+              safeSetStorage('tc_geo_cache_v1', JSON.stringify(state.geoCache));
+              callback(latR, lonR);
+              return;
+            }
           }
+          /* Graceful fallback to county's verified CWA coordinate */
+          callback(townItem.countyLat, townItem.countyLon);
         });
       }
 
-      function syncModalSelections() {
-        var locWrap = document.getElementById('el-district-pills');
-        var btns, i, b;
-        if (locWrap) {
-          btns = locWrap.getElementsByTagName('button');
-          for (i = 0; i < btns.length; i++) {
-            b = btns[i];
-            var idx = parseInt(b.getAttribute('data-loc-idx'), 10);
-            b.className = (DISTRICTS[idx] && DISTRICTS[idx].id === state.locId) ? 'opt-btn selected' : 'opt-btn';
+      function renderCountyAndTownPills() {
+        var cWrap = document.getElementById('el-county-pills');
+        var tWrap = document.getElementById('el-district-pills');
+        var tHead = document.getElementById('el-town-heading');
+        var regWrap = document.getElementById('el-region-tabs');
+        var i, c, t;
+
+        if (regWrap) {
+          var rBtns = regWrap.getElementsByTagName('button');
+          for (i = 0; i < rBtns.length; i++) {
+            rBtns[i].className = (rBtns[i].getAttribute('data-reg') === state.regionFilter) ? 'reg-tab active' : 'reg-tab';
           }
         }
+
+        if (cWrap) {
+          var cHtml = '';
+          for (i = 0; i < TW_COUNTIES.length; i++) {
+            c = TW_COUNTIES[i];
+            if (state.regionFilter !== 'all' && c.reg !== state.regionFilter) continue;
+            var isSelC = (c.name === state.selectedCounty && !state.searchQuery);
+            cHtml += '<button type="button" class="opt-btn county-btn' + (isSelC ? ' selected' : '') + '" data-county="' + c.name + '">' +
+              c.name + '<span class="zip-sub">(' + c.list.length + ')</span></button>';
+          }
+          cWrap.innerHTML = cHtml;
+        }
+
+        if (!tWrap) return;
+        var qRaw = String(state.searchQuery || '').replace(/^\s+|\s+$/g, '');
+        var qNorm = normTw(qRaw).toLowerCase();
+        var tHtml = '';
+
+        if (qNorm.length > 0) {
+          var matches = 0;
+          for (i = 0; i < ALL_TOWNS.length; i++) {
+            t = ALL_TOWNS[i];
+            var hay = normTw(t.countyName + t.townName + t.zip).toLowerCase();
+            if (hay.indexOf(qNorm) !== -1) {
+              matches += 1;
+              var isActSearch = (t.id === state.locId);
+              tHtml += '<button type="button" class="opt-btn town-btn' + (isActSearch ? ' selected' : '') + '" data-town-id="' + t.id + '">' +
+                t.countyName + '・' + t.townName + '<span class="zip-sub">' + t.zip + '</span></button>';
+            }
+          }
+          if (tHead) tHead.textContent = '搜尋「' + qRaw + '」找到 ' + matches + ' 個行政區';
+          if (matches === 0) {
+            tHtml = '<div style="padding:10px;color:#94a3b8;font-size:13px;">找不到符合的鄉鎮市區，請試試其他關鍵字或 3 碼郵遞區號。</div>';
+          }
+        } else {
+          var countyObj = getCountyObj(state.selectedCounty);
+          if (tHead) tHead.textContent = countyObj.name + '轄區列表（共 ' + countyObj.list.length + ' 區，點擊立即更新看板）';
+          for (i = 0; i < countyObj.list.length; i++) {
+            t = countyObj.list[i];
+            var isAct = (t.id === state.locId);
+            tHtml += '<button type="button" class="opt-btn town-btn' + (isAct ? ' selected' : '') + '" data-town-id="' + t.id + '">' +
+              t.townName + '<span class="zip-sub">' + t.zip + '</span></button>';
+          }
+        }
+        tWrap.innerHTML = tHtml;
+      }
+
+      function findTownById(townId) {
+        var i;
+        for (i = 0; i < ALL_TOWNS.length; i++) {
+          if (ALL_TOWNS[i].id === townId) return ALL_TOWNS[i];
+        }
+        return null;
+      }
+
+      function buildDistrictPills() {
+        renderCountyAndTownPills();
+
+        var regWrap = document.getElementById('el-region-tabs');
+        if (regWrap) {
+          regWrap.addEventListener('click', function (ev) {
+            var btn = findAttrTarget(ev.target || ev.srcElement, 'data-reg', regWrap);
+            if (!btn) return;
+            var reg = btn.getAttribute('data-reg');
+            state.regionFilter = reg || 'all';
+            state.searchQuery = '';
+            var sInp = document.getElementById('inp-tw-search');
+            if (sInp) sInp.value = '';
+            /* Ensure selectedCounty belongs to the filtered region */
+            if (state.regionFilter !== 'all') {
+              var curC = getCountyObj(state.selectedCounty);
+              if (curC.reg !== state.regionFilter) {
+                var i;
+                for (i = 0; i < TW_COUNTIES.length; i++) {
+                  if (TW_COUNTIES[i].reg === state.regionFilter) {
+                    state.selectedCounty = TW_COUNTIES[i].name;
+                    break;
+                  }
+                }
+              }
+            }
+            renderCountyAndTownPills();
+          });
+        }
+
+        var cWrap = document.getElementById('el-county-pills');
+        if (cWrap) {
+          cWrap.addEventListener('click', function (ev) {
+            var btn = findAttrTarget(ev.target || ev.srcElement, 'data-county', cWrap);
+            if (!btn) return;
+            var cName = btn.getAttribute('data-county');
+            if (cName) {
+              state.selectedCounty = cName;
+              state.searchQuery = '';
+              var sInp = document.getElementById('inp-tw-search');
+              if (sInp) sInp.value = '';
+              renderCountyAndTownPills();
+            }
+          });
+        }
+
+        var sInp = document.getElementById('inp-tw-search');
+        if (sInp) {
+          sInp.addEventListener('input', function () {
+            state.searchQuery = sInp.value || '';
+            renderCountyAndTownPills();
+          });
+        }
+
+        var btnClr = document.getElementById('btn-clear-search');
+        if (btnClr) {
+          btnClr.addEventListener('click', function () {
+            state.searchQuery = '';
+            if (sInp) sInp.value = '';
+            renderCountyAndTownPills();
+          });
+        }
+
+        var tWrap = document.getElementById('el-district-pills');
+        if (tWrap) {
+          tWrap.addEventListener('click', function (ev) {
+            var btn = findAttrTarget(ev.target || ev.srcElement, 'data-town-id', tWrap);
+            if (!btn) return;
+            var tId = btn.getAttribute('data-town-id');
+            var chosen = findTownById(tId);
+            if (!chosen) return;
+
+            state.selectedCounty = chosen.countyName;
+            state.locId = chosen.id;
+            state.locName = chosen.countyName + '・' + chosen.townName;
+            closeModal();
+            setStatus('loading', '正在定位 ' + state.locName + ' 並更新即時氣象與空品...');
+            renderDashboard();
+
+            resolveTownCoords(chosen, function (lat, lon) {
+              state.lat = lat;
+              state.lon = lon;
+              savePrefs();
+              state.isFetching = false;
+              fetchLiveAll(true);
+            });
+          });
+        }
+      }
+
+      function syncModalSelections() {
+        renderCountyAndTownPills();
+        var btns, i, b;
 
         var nightWrap = document.getElementById('el-nightmode-pills');
         if (nightWrap) {
@@ -2016,8 +2870,8 @@
         var nightWrap = document.getElementById('el-nightmode-pills');
         if (nightWrap) {
           nightWrap.addEventListener('click', function (ev) {
-            var t = ev.target || ev.srcElement;
-            var nm = t && t.getAttribute ? t.getAttribute('data-night') : null;
+            var btn = findAttrTarget(ev.target || ev.srcElement, 'data-night', nightWrap);
+            var nm = btn ? btn.getAttribute('data-night') : null;
             if (!nm) return;
             state.nightMode = nm;
             savePrefs();
@@ -2030,8 +2884,8 @@
         var dimWrap = document.getElementById('el-dimlevel-pills');
         if (dimWrap) {
           dimWrap.addEventListener('click', function (ev) {
-            var t = ev.target || ev.srcElement;
-            var dm = t && t.getAttribute ? t.getAttribute('data-dim') : null;
+            var btn = findAttrTarget(ev.target || ev.srcElement, 'data-dim', dimWrap);
+            var dm = btn ? btn.getAttribute('data-dim') : null;
             if (!dm) return;
             var parsed = parseFloat(dm);
             if (!isNaN(parsed)) {
@@ -2048,8 +2902,8 @@
         var unitWrap = document.getElementById('el-unit-pills');
         if (unitWrap) {
           unitWrap.addEventListener('click', function (ev) {
-            var t = ev.target || ev.srcElement;
-            var u = t && t.getAttribute ? t.getAttribute('data-unit') : null;
+            var btn = findAttrTarget(ev.target || ev.srcElement, 'data-unit', unitWrap);
+            var u = btn ? btn.getAttribute('data-unit') : null;
             if (u === 'C' || u === 'F') {
               state.unit = u;
               savePrefs();
