@@ -175,6 +175,12 @@
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
     }
+    .kiosk-btn, .tab-btn, .mtab-btn, .reg-tab, .opt-btn, .close-btn, .slot-card {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
     .kiosk-btn {
       appearance: none;
       -webkit-appearance: none;
@@ -663,8 +669,6 @@
       padding: 6px 4px;
       text-align: center;
       cursor: pointer;
-      -webkit-transition: border-color 0.2s ease, background-color 0.2s ease;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
     body.night-active .slot-card {
       background-color: #0c1221;
@@ -1557,6 +1561,7 @@
       var lastHmStr = '';
       var lastSecStr = '';
       var lastDateStr = '';
+      var lastNightDimApplied = null;
 
       function safeGetStorage(key) {
         try {
@@ -1732,38 +1737,29 @@
         return { text: '多雲', kind: 'cloud' };
       }
 
-      var svgUidCounter = 0;
-
+      /* Zero-leak multi-layered volumetric SVG icons (0 <defs>/url(#id) allocations -> zero WebKit 605 SVG resource table bloat over 24/7 uptime) */
       function renderWeatherSvg(kind) {
-        svgUidCounter = (svgUidCounter + 1) % 100000;
-        var u = 'wx' + svgUidCounter;
-
         if (kind === 'sun') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-            '<radialGradient id="' + u + '_s" cx="38%" cy="35%" r="65%">' +
-            '<stop offset="0%" stop-color="#fffbeb"/><stop offset="42%" stop-color="#fde047"/><stop offset="82%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/>' +
-            '</radialGradient></defs>' +
             '<circle cx="32" cy="32" r="24" fill="#f59e0b" fill-opacity="0.14"/>' +
-            '<circle cx="32" cy="32" r="19" fill="#fbbf24" fill-opacity="0.20"/>' +
+            '<circle cx="32" cy="32" r="18.5" fill="#fbbf24" fill-opacity="0.22"/>' +
             '<g stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round">' +
             '<line x1="32" y1="5" x2="32" y2="11.5"/><line x1="32" y1="52.5" x2="32" y2="59"/>' +
             '<line x1="5" y1="32" x2="11.5" y2="32"/><line x1="52.5" y1="32" x2="59" y2="32"/>' +
             '<line x1="12.9" y1="12.9" x2="17.5" y2="17.5"/><line x1="46.5" y1="46.5" x2="51.1" y2="51.1"/>' +
             '<line x1="51.1" y1="12.9" x2="46.5" y2="17.5"/><line x1="17.5" y1="46.5" x2="12.9" y2="51.1"/>' +
             '</g>' +
-            '<circle cx="32" cy="32" r="14.5" fill="url(#' + u + '_s)" stroke="#fef08a" stroke-opacity="0.55" stroke-width="0.8"/>' +
+            '<circle cx="32" cy="32" r="14.5" fill="#f59e0b"/>' +
+            '<circle cx="31.2" cy="31.2" r="12.8" fill="#fbbf24"/>' +
+            '<circle cx="28.5" cy="28.2" r="6.2" fill="#fef08a" fill-opacity="0.65"/>' +
             '</svg>';
         }
 
         if (kind === 'moon') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-            '<linearGradient id="' + u + '_m" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#fde047"/><stop offset="100%" stop-color="#eab308"/>' +
-            '</linearGradient></defs>' +
             '<circle cx="31" cy="34" r="22" fill="#fde047" fill-opacity="0.11"/>' +
-            '<path d="M44.5 39.5A17.5 17.5 0 0 1 25 20a17.5 17.5 0 1 0 19.5 19.5z" fill="url(#' + u + '_m)" stroke="#fef08a" stroke-opacity="0.5" stroke-width="0.8"/>' +
+            '<path d="M44.5 39.5A17.5 17.5 0 0 1 25 20a17.5 17.5 0 1 0 19.5 19.5z" fill="#eab308"/>' +
+            '<path d="M43.2 38.8A16.5 16.5 0 0 1 25.4 20.8a16.2 16.2 0 1 0 17.8 18z" fill="#fde047"/>' +
             '<path d="M47 13l1.3 3.5L51.8 18l-3.5 1.3L47 22.8l-1.3-3.5L42.2 18l3.5-1.5z" fill="#fef08a"/>' +
             '<path d="M54 26l0.8 2.2 2.2 0.8-2.2 0.8-0.8 2.2-0.8-2.2-2.2-0.8 2.2-0.8z" fill="#fde047" fill-opacity="0.85"/>' +
             '</svg>';
@@ -1771,49 +1767,38 @@
 
         if (kind === 'cloud-sun') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-            '<radialGradient id="' + u + '_cs" cx="38%" cy="35%" r="65%">' +
-            '<stop offset="0%" stop-color="#fffbeb"/><stop offset="50%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/>' +
-            '</radialGradient>' +
-            '<linearGradient id="' + u + '_cc" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#ffffff"/><stop offset="58%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>' +
-            '</linearGradient></defs>' +
             '<circle cx="22" cy="22" r="15" fill="#fbbf24" fill-opacity="0.18"/>' +
             '<g stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round">' +
             '<line x1="22" y1="5.5" x2="22" y2="9.5"/><line x1="5.5" y1="22" x2="9.5" y2="22"/>' +
             '<line x1="10.3" y1="10.3" x2="13.2" y2="13.2"/><line x1="33.7" y1="10.3" x2="30.8" y2="13.2"/>' +
             '<line x1="10.3" y1="33.7" x2="13.2" y2="30.8"/>' +
             '</g>' +
-            '<circle cx="22" cy="22" r="10.5" fill="url(#' + u + '_cs)"/>' +
-            '<ellipse cx="35" cy="52" rx="18" ry="3" fill="#020617" fill-opacity="0.28"/>' +
-            '<path d="M25 46h24a8.5 8.5 0 0 0 1-16.9A12 12 0 0 0 27 26a8 8 0 0 0-2 20z" fill="#94a3b8" fill-opacity="0.38"/>' +
-            '<path d="M19 50h28.5a10.2 10.2 0 0 0 1.2-20.3A14.4 14.4 0 0 0 20.6 26a9.8 9.8 0 0 0-1.6 24z" fill="url(#' + u + '_cc)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="0.9"/>' +
+            '<circle cx="22" cy="22" r="10.5" fill="#f59e0b"/>' +
+            '<circle cx="21.4" cy="21.4" r="9" fill="#fde047"/>' +
+            '<circle cx="19.5" cy="19.5" r="4.2" fill="#fffbeb" fill-opacity="0.7"/>' +
+            '<ellipse cx="35" cy="52" rx="18" ry="2.8" fill="#020617" fill-opacity="0.32"/>' +
+            '<path d="M25 46h24a8.5 8.5 0 0 0 1-16.9A12 12 0 0 0 27 26a8 8 0 0 0-2 20z" fill="#94a3b8" fill-opacity="0.42"/>' +
+            '<path d="M19 50h28.5a10.2 10.2 0 0 0 1.2-20.3A14.4 14.4 0 0 0 20.6 26a9.8 9.8 0 0 0-1.6 24z" fill="#cbd5e1"/>' +
+            '<path d="M19.5 47.5h27.5a9.4 9.4 0 0 0 1-18.7A13.6 13.6 0 0 0 21.2 26.2a9 9 0 0 0-1.7 21.3z" fill="#f1f5f9"/>' +
+            '<circle cx="31" cy="29" r="8.5" fill="#ffffff" fill-opacity="0.65"/>' +
             '</svg>';
         }
 
         if (kind === 'cloud-moon') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-            '<linearGradient id="' + u + '_cm" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#fef9c3"/><stop offset="100%" stop-color="#eab308"/>' +
-            '</linearGradient>' +
-            '<linearGradient id="' + u + '_cmc" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#f1f5f9"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>' +
-            '</linearGradient></defs>' +
-            '<path d="M48 27A11 11 0 0 1 36 15a11 11 0 1 0 12 12z" fill="url(#' + u + '_cm)"/>' +
+            '<path d="M48 27A11 11 0 0 1 36 15a11 11 0 1 0 12 12z" fill="#fde047"/>' +
             '<path d="M53 11l0.9 2.3 2.3 0.9-2.3 0.9-0.9 2.3-0.9-2.3-2.3-0.9 2.3-0.9z" fill="#fef08a"/>' +
-            '<ellipse cx="33" cy="52" rx="18" ry="3" fill="#020617" fill-opacity="0.3"/>' +
-            '<path d="M17.5 50h28.5a10.2 10.2 0 0 0 1.2-20.3A14.4 14.4 0 0 0 19.1 26a9.8 9.8 0 0 0-1.6 24z" fill="url(#' + u + '_cmc)" stroke="#f8fafc" stroke-opacity="0.45" stroke-width="0.9"/>' +
+            '<ellipse cx="33" cy="52" rx="18" ry="2.8" fill="#020617" fill-opacity="0.32"/>' +
+            '<path d="M17.5 50h28.5a10.2 10.2 0 0 0 1.2-20.3A14.4 14.4 0 0 0 19.1 26a9.8 9.8 0 0 0-1.6 24z" fill="#94a3b8"/>' +
+            '<path d="M18 47.5h27.5a9.4 9.4 0 0 0 1-18.7A13.6 13.6 0 0 0 19.8 26.2a9 9 0 0 0-1.8 21.3z" fill="#cbd5e1"/>' +
+            '<circle cx="29.5" cy="29.5" r="8" fill="#f1f5f9" fill-opacity="0.55"/>' +
             '</svg>';
         }
 
         if (kind === 'fog') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-            '<linearGradient id="' + u + '_fg" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#64748b"/>' +
-            '</linearGradient></defs>' +
-            '<path d="M18 37h28a9.2 9.2 0 0 0 1-18.3A13.2 13.2 0 0 0 20.5 15a8.8 8.8 0 0 0-2.5 22z" fill="url(#' + u + '_fg)" stroke="#f8fafc" stroke-opacity="0.4" stroke-width="0.8"/>' +
+            '<path d="M18 37h28a9.2 9.2 0 0 0 1-18.3A13.2 13.2 0 0 0 20.5 15a8.8 8.8 0 0 0-2.5 22z" fill="#94a3b8"/>' +
+            '<path d="M18.8 34.8h26.5a8.4 8.4 0 0 0 .9-16.7A12.2 12.2 0 0 0 21.2 15.5a8 8 0 0 0-2.4 19.3z" fill="#cbd5e1"/>' +
             '<rect x="12" y="42" width="40" height="3.4" rx="1.7" fill="#e2e8f0" fill-opacity="0.85"/>' +
             '<rect x="16" y="48.5" width="32" height="3.4" rx="1.7" fill="#cbd5e1" fill-opacity="0.65"/>' +
             '<rect x="21" y="55" width="22" height="3.2" rx="1.6" fill="#94a3b8" fill-opacity="0.48"/>' +
@@ -1823,52 +1808,34 @@
         if (kind === 'drizzle' || kind === 'rain') {
           var isHeavy = (kind === 'rain');
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-            '<linearGradient id="' + u + '_rc" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#e2e8f0"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/>' +
-            '</linearGradient>' +
-            '<linearGradient id="' + u + '_rd" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#0284c7"/>' +
-            '</linearGradient></defs>' +
-            '<path d="M24 37h23a8 8 0 0 0 .9-15.9A11.5 11.5 0 0 0 26 18a7.8 7.8 0 0 0-2 19z" fill="#64748b" fill-opacity="0.45"/>' +
-            '<path d="M17 41h29a9.8 9.8 0 0 0 1.1-19.5A13.8 13.8 0 0 0 19.6 18 9.2 9.2 0 0 0 17 41z" fill="url(#' + u + '_rc)" stroke="#f1f5f9" stroke-opacity="0.45" stroke-width="0.9"/>' +
-            '<g stroke="url(#' + u + '_rd)" stroke-width="' + (isHeavy ? '3.4' : '2.8') + '" stroke-linecap="round">' +
+            '<path d="M24 37h23a8 8 0 0 0 .9-15.9A11.5 11.5 0 0 0 26 18a7.8 7.8 0 0 0-2 19z" fill="#475569" fill-opacity="0.55"/>' +
+            '<path d="M17 41h29a9.8 9.8 0 0 0 1.1-19.5A13.8 13.8 0 0 0 19.6 18 9.2 9.2 0 0 0 17 41z" fill="#64748b"/>' +
+            '<path d="M17.8 38.5h27.5a9 9 0 0 0 1-17.8A12.8 12.8 0 0 0 20.4 18.4a8.4 8.4 0 0 0-2.6 20.1z" fill="#cbd5e1"/>' +
+            '<g stroke="' + (isHeavy ? '#38bdf8' : '#7dd3fc') + '" stroke-width="' + (isHeavy ? '3.3' : '2.7') + '" stroke-linecap="round">' +
             '<line x1="22" y1="45.5" x2="' + (isHeavy ? '18.5' : '20') + '" y2="' + (isHeavy ? '57' : '53') + '"/>' +
             '<line x1="32" y1="45.5" x2="' + (isHeavy ? '28.5' : '30') + '" y2="' + (isHeavy ? '59' : '55') + '"/>' +
             '<line x1="42" y1="45.5" x2="' + (isHeavy ? '38.5' : '40') + '" y2="' + (isHeavy ? '57' : '53') + '"/>' +
-            (isHeavy ? '<line x1="27" y1="48" x2="24.5" y2="55.5" stroke-opacity="0.65"/><line x1="37" y1="48" x2="34.5" y2="55.5" stroke-opacity="0.65"/>' : '') +
+            (isHeavy ? '<line x1="27" y1="48" x2="24.5" y2="55.5" stroke="#0284c7"/><line x1="37" y1="48" x2="34.5" y2="55.5" stroke="#0284c7"/>' : '') +
             '</g></svg>';
         }
 
         if (kind === 'storm') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-            '<linearGradient id="' + u + '_sc" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#cbd5e1"/><stop offset="52%" stop-color="#64748b"/><stop offset="100%" stop-color="#1e293b"/>' +
-            '</linearGradient>' +
-            '<linearGradient id="' + u + '_sb" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#facc15"/><stop offset="100%" stop-color="#ea580c"/>' +
-            '</linearGradient></defs>' +
-            '<path d="M17 40h29a9.8 9.8 0 0 0 1.1-19.5A13.8 13.8 0 0 0 19.6 17 9.2 9.2 0 0 0 17 40z" fill="url(#' + u + '_sc)" stroke="#cbd5e1" stroke-opacity="0.38" stroke-width="0.9"/>' +
-            '<g stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.8">' +
+            '<path d="M17 40h29a9.8 9.8 0 0 0 1.1-19.5A13.8 13.8 0 0 0 19.6 17 9.2 9.2 0 0 0 17 40z" fill="#475569"/>' +
+            '<path d="M18 37.2h27.2a8.8 8.8 0 0 0 .9-17.5A12.8 12.8 0 0 0 20.5 17.5a8.3 8.3 0 0 0-2.5 19.7z" fill="#94a3b8"/>' +
+            '<g stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.82">' +
             '<line x1="20" y1="45" x2="17.5" y2="54"/><line x1="44" y1="45" x2="41.5" y2="54"/>' +
             '</g>' +
-            '<polygon points="34,37 24.5,50 31.5,50 28.5,61 41.5,46 34.5,46" fill="#f59e0b" fill-opacity="0.28"/>' +
-            '<polygon points="33.5,37.5 25.5,49.5 32,49.5 29.2,60 40.8,46.5 34.2,46.5" fill="url(#' + u + '_sb)"/>' +
+            '<polygon points="34,37 24.5,50 31.5,50 28.5,61 41.5,46 34.5,46" fill="#f59e0b" fill-opacity="0.32"/>' +
+            '<polygon points="33.5,37.5 25.5,49.5 32,49.5 29.2,60 40.8,46.5 34.2,46.5" fill="#facc15"/>' +
             '</svg>';
         }
 
         return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-          '<defs>' +
-          '<linearGradient id="' + u + '_ov1" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="' + u + '_ov2" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="#ffffff"/><stop offset="58%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>' +
-          '</linearGradient></defs>' +
-          '<ellipse cx="33" cy="51" rx="19" ry="3" fill="#020617" fill-opacity="0.28"/>' +
-          '<path d="M24 41h24a8.5 8.5 0 0 0 1-16.9A12.2 12.2 0 0 0 26.2 20a8.2 8.2 0 0 0-2.2 21z" fill="url(#' + u + '_ov1)" fill-opacity="0.72"/>' +
-          '<path d="M16.5 48h29.5a10.4 10.4 0 0 0 1.2-20.7A14.6 14.6 0 0 0 19.2 23a9.9 9.9 0 0 0-2.7 25z" fill="url(#' + u + '_ov2)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="0.9"/>' +
+          '<ellipse cx="33" cy="51" rx="19" ry="2.8" fill="#020617" fill-opacity="0.3"/>' +
+          '<path d="M24 41h24a8.5 8.5 0 0 0 1-16.9A12.2 12.2 0 0 0 26.2 20a8.2 8.2 0 0 0-2.2 21z" fill="#64748b" fill-opacity="0.72"/>' +
+          '<path d="M16.5 48h29.5a10.4 10.4 0 0 0 1.2-20.7A14.6 14.6 0 0 0 19.2 23a9.9 9.9 0 0 0-2.7 25z" fill="#cbd5e1"/>' +
+          '<path d="M17.2 45.5h28a9.5 9.5 0 0 0 1-18.9A13.6 13.6 0 0 0 20 23.4a9 9 0 0 0-2.8 22.1z" fill="#f1f5f9"/>' +
           '</svg>';
       }
 
@@ -1967,7 +1934,10 @@
         if (quickLbl && quickLbl.textContent !== btnText) {
           quickLbl.textContent = btnText;
         }
-        renderTempTrendChart();
+        if (lastNightDimApplied !== shouldDim) {
+          lastNightDimApplied = shouldDim;
+          renderTempTrendChart();
+        }
       }
 
       function tickClock() {
@@ -2150,10 +2120,128 @@
         return d;
       }
 
+      /* Cached chart geometry so tapping slots updates highlight in O(1) with ZERO innerHTML rebuild */
+      var chartCache = {
+        mode: '',
+        pts: [],
+        hiPts: [],
+        loPts: [],
+        maxIdx: 0,
+        minIdx: 0,
+        span: 0
+      };
+
+      function updateFocusReadout() {
+        var focusEl = document.getElementById('el-trend-focus');
+        if (!focusEl) return;
+        if (state.activeTab === 'hourly') {
+          var pts = chartCache.pts;
+          var selIdx = state.selectedHourlyIdx;
+          if (selIdx < 0 || selIdx >= pts.length) selIdx = 0;
+          if (pts[selIdx]) {
+            var st = pts[selIdx].item;
+            var aqiTxt = (typeof st.aqi === 'number' && !isNaN(st.aqi)) ? ('・AQI ' + Math.round(st.aqi)) : '';
+            focusEl.textContent = st.label + '：' + pts[selIdx].val.toFixed(1) + '°' + state.unit +
+              '・降雨 ' + Math.round(st.rainProb || 0) + '%' + aqiTxt;
+          }
+        } else {
+          var dArr = state.weather.daily || [];
+          var selD = state.selectedDailyIdx;
+          if (selD < 0 || selD >= dArr.length) selD = 0;
+          if (dArr[selD] && chartCache.hiPts[selD] && chartCache.loPts[selD]) {
+            var di = dArr[selD];
+            var dw = getWmoInfo(di.code, 1);
+            focusEl.textContent = di.label + '（' + dw.text + '）：最高 ' + Math.round(chartCache.hiPts[selD].val) +
+              '° / 最低 ' + Math.round(chartCache.loPts[selD].val) + '°・降雨機率 ' + Math.round(di.rainProb || 0) + '%';
+          }
+        }
+      }
+
+      /* Fast O(1) in-place selection update: mutates attributes & classNames ONLY — zero innerHTML teardown, zero WebKit hit-test deadlock! */
+      function applySelectionHighlightInPlace() {
+        var i, cardEl, vline, dot, lbl, halo1, halo2;
+
+        if (state.activeTab === 'hourly') {
+          var hContainer = document.getElementById('el-hourly-row');
+          var pts = chartCache.pts;
+          var sel = state.selectedHourlyIdx;
+          if (sel < 0 || sel >= pts.length) sel = 0;
+
+          if (hContainer) {
+            var hCards = hContainer.getElementsByClassName('slot-card');
+            for (i = 0; i < hCards.length; i++) {
+              cardEl = hCards[i];
+              cardEl.className = 'slot-card' + (i === sel ? ' selected-slot' : (i === 0 ? ' now-slot' : ''));
+            }
+          }
+
+          halo1 = document.getElementById('chart-sel-halo1');
+          if (halo1 && pts[sel]) {
+            halo1.setAttribute('cx', pts[sel].x.toFixed(1));
+            halo1.setAttribute('cy', pts[sel].y.toFixed(1));
+          }
+
+          for (i = 0; i < pts.length; i++) {
+            var isSel = (i === sel);
+            var isPeak = (i === chartCache.maxIdx && chartCache.span >= 0.4);
+            var isLow = (i === chartCache.minIdx && chartCache.span >= 0.4 && chartCache.minIdx !== chartCache.maxIdx);
+            vline = document.getElementById('chart-vl-' + i);
+            if (vline) {
+              vline.setAttribute('stroke', isSel ? '#fbbf24' : '#334155');
+              vline.setAttribute('stroke-width', isSel ? '1.6' : '1');
+            }
+            dot = document.getElementById('chart-dt-' + i);
+            if (dot) {
+              dot.setAttribute('r', isSel ? '5.5' : '4.2');
+              dot.setAttribute('fill', isSel ? '#fbbf24' : (isPeak ? '#fb923c' : (isLow ? '#7dd3fc' : '#ffffff')));
+            }
+            lbl = document.getElementById('chart-lb-' + i);
+            if (lbl) {
+              lbl.setAttribute('fill', isSel ? '#fde047' : (isPeak ? '#fdba74' : (isLow ? '#bae6fd' : '#e2e8f0')));
+            }
+          }
+        } else {
+          var dContainer = document.getElementById('el-daily-row');
+          var hiPts = chartCache.hiPts;
+          var loPts = chartCache.loPts;
+          var selD = state.selectedDailyIdx;
+          if (selD < 0 || selD >= hiPts.length) selD = 0;
+
+          if (dContainer) {
+            var dCards = dContainer.getElementsByClassName('slot-card');
+            for (i = 0; i < dCards.length; i++) {
+              cardEl = dCards[i];
+              cardEl.className = 'slot-card' + (i === selD ? ' selected-slot' : (i === 0 ? ' now-slot' : ''));
+            }
+          }
+
+          halo1 = document.getElementById('chart-sel-halo1');
+          halo2 = document.getElementById('chart-sel-halo2');
+          if (halo1 && hiPts[selD]) {
+            halo1.setAttribute('cx', hiPts[selD].x.toFixed(1));
+            halo1.setAttribute('cy', hiPts[selD].y.toFixed(1));
+          }
+          if (halo2 && loPts[selD]) {
+            halo2.setAttribute('cx', loPts[selD].x.toFixed(1));
+            halo2.setAttribute('cy', loPts[selD].y.toFixed(1));
+          }
+
+          for (i = 0; i < hiPts.length; i++) {
+            var dSel = (i === selD);
+            vline = document.getElementById('chart-dvl-' + i);
+            if (vline) vline.setAttribute('stroke', dSel ? '#fde047' : '#334155');
+            var hDot = document.getElementById('chart-hdt-' + i);
+            var lDot = document.getElementById('chart-ldt-' + i);
+            if (hDot) hDot.setAttribute('r', dSel ? '5.2' : '4.2');
+            if (lDot) lDot.setAttribute('r', dSel ? '5.2' : '4.2');
+          }
+        }
+        updateFocusReadout();
+      }
+
       function renderTempTrendChart() {
         var svgHolder = document.getElementById('el-trend-svg');
         var legendEl = document.getElementById('el-trend-legend');
-        var focusEl = document.getElementById('el-trend-focus');
         if (!svgHolder) return;
 
         var W = 960;
@@ -2196,28 +2284,26 @@
             pts.push({ x: cx, y: cy, val: vals[i], item: hArr[i], idx: i });
           }
 
+          chartCache.mode = 'hourly';
+          chartCache.pts = pts;
+          chartCache.maxIdx = maxIdx;
+          chartCache.minIdx = minIdx;
+          chartCache.span = span;
+
           var selIdx = state.selectedHourlyIdx;
           if (selIdx < 0 || selIdx >= n) selIdx = 0;
 
           var lineColor = isNight ? '#f59e0b' : '#38bdf8';
-          var gradTop = isNight ? '#f59e0b' : '#38bdf8';
           var curveD = buildSmoothPath(pts);
           var areaD = curveD + ' L ' + pts[n - 1].x.toFixed(1) + ' ' + (H - 6) +
                       ' L ' + pts[0].x.toFixed(1) + ' ' + (H - 6) + ' Z';
 
+          /* Pure vector area fill (zero <defs>/url(#id) -> zero WebKit SVG resource leak) */
           var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">';
-          svg += '<defs>' +
-            '<linearGradient id="hrTempGrad" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="' + gradTop + '" stop-opacity="0.32"/>' +
-            '<stop offset="100%" stop-color="' + gradTop + '" stop-opacity="0.0"/>' +
-            '</linearGradient></defs>';
-
-          /* Horizontal reference hairlines */
           svg += '<line x1="20" y1="' + topPad + '" x2="' + (W - 20) + '" y2="' + topPad + '" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>';
           svg += '<line x1="20" y1="' + (topPad + plotH * 0.5).toFixed(1) + '" x2="' + (W - 20) + '" y2="' + (topPad + plotH * 0.5).toFixed(1) + '" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>';
           svg += '<line x1="20" y1="' + (H - 6) + '" x2="' + (W - 20) + '" y2="' + (H - 6) + '" stroke="#1e293b" stroke-width="1"/>';
 
-          /* Subtle rain-probability baseline bars aligned with each column */
           for (i = 0; i < n; i++) {
             var rp = Math.max(0, Math.min(100, Math.round(pts[i].item.rainProb || 0)));
             if (rp > 0) {
@@ -2227,17 +2313,17 @@
                 '" width="' + barW.toFixed(1) + '" height="' + barH.toFixed(1) +
                 '" rx="3" fill="#0284c7" fill-opacity="0.30"/>';
             }
-            /* Vertical alignment guide to card below */
-            svg += '<line x1="' + pts[i].x.toFixed(1) + '" y1="' + pts[i].y.toFixed(1) +
+            svg += '<line id="chart-vl-' + i + '" x1="' + pts[i].x.toFixed(1) + '" y1="' + pts[i].y.toFixed(1) +
               '" x2="' + pts[i].x.toFixed(1) + '" y2="' + (H - 6) +
               '" stroke="' + (i === selIdx ? '#fbbf24' : '#334155') + '" stroke-width="' + (i === selIdx ? '1.6' : '1') + '" stroke-dasharray="2 3"/>';
           }
 
-          /* Area fill & smooth temperature curve */
-          svg += '<path d="' + areaD + '" fill="url(#hrTempGrad)" stroke="none"/>';
+          svg += '<path d="' + areaD + '" fill="' + lineColor + '" fill-opacity="0.13" stroke="none"/>';
           svg += '<path d="' + curveD + '" fill="none" stroke="' + lineColor + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
 
-          /* Data nodes, labels & wide invisible tap targets */
+          /* Single reusable selection halo moved in O(1) via setAttribute */
+          svg += '<circle id="chart-sel-halo1" cx="' + pts[selIdx].x.toFixed(1) + '" cy="' + pts[selIdx].y.toFixed(1) + '" r="10" fill="#fbbf24" fill-opacity="0.24"/>';
+
           for (i = 0; i < n; i++) {
             var p = pts[i];
             var isSel = (i === selIdx);
@@ -2246,18 +2332,13 @@
             var dotFill = isSel ? '#fbbf24' : (isPeak ? '#fb923c' : (isLow ? '#7dd3fc' : '#ffffff'));
             var lblColor = isSel ? '#fde047' : (isPeak ? '#fdba74' : (isLow ? '#bae6fd' : '#e2e8f0'));
 
-            if (isSel) {
-              svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="10" fill="#fbbf24" fill-opacity="0.24"/>';
-            }
-            svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (isSel ? '5.5' : '4.2') +
+            svg += '<circle id="chart-dt-' + i + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (isSel ? '5.5' : '4.2') +
               '" fill="' + dotFill + '" stroke="#0b1222" stroke-width="2"/>';
 
-            var lblText = p.val.toFixed(1) + '°';
-            svg += '<text x="' + p.x.toFixed(1) + '" y="' + Math.max(14, p.y - 11).toFixed(1) +
+            svg += '<text id="chart-lb-' + i + '" x="' + p.x.toFixed(1) + '" y="' + Math.max(14, p.y - 11).toFixed(1) +
               '" text-anchor="middle" fill="' + lblColor + '" font-size="13" font-weight="700" font-family="-apple-system, sans-serif">' +
-              lblText + '</text>';
+              p.val.toFixed(1) + '°</text>';
 
-            /* Interactive hit box for iPad finger tap */
             svg += '<rect x="' + (i * colW).toFixed(1) + '" y="0" width="' + colW.toFixed(1) + '" height="' + H +
               '" fill="#000000" fill-opacity="0" style="cursor:pointer;" data-chart-idx="' + i + '"/>';
           }
@@ -2270,14 +2351,8 @@
               '<span class="trend-legend-item"><span class="legend-dot" style="background-color:#0284c7;"></span>底部淺藍柱：降雨機率</span>' +
               '<span>區間 ' + minV.toFixed(1) + '° ~ ' + maxV.toFixed(1) + '°（溫差 ' + (maxV - minV).toFixed(1) + '°）</span>';
           }
-          if (focusEl && pts[selIdx]) {
-            var st = pts[selIdx].item;
-            var aqiTxt = (typeof st.aqi === 'number' && !isNaN(st.aqi)) ? ('・AQI ' + Math.round(st.aqi)) : '';
-            focusEl.textContent = st.label + '：' + pts[selIdx].val.toFixed(1) + '°' + state.unit +
-              '・降雨 ' + Math.round(st.rainProb || 0) + '%' + aqiTxt;
-          }
+          updateFocusReadout();
         } else {
-          /* 5-Day Dual High / Low Temperature Trend Chart */
           var dArr = state.weather.daily || [];
           if (!dArr.length) {
             svgHolder.innerHTML = '';
@@ -2316,6 +2391,10 @@
             loPts.push({ x: dcx, y: lcy, val: lows[i] });
           }
 
+          chartCache.mode = 'daily';
+          chartCache.hiPts = hiPts;
+          chartCache.loPts = loPts;
+
           var selD = state.selectedDailyIdx;
           if (selD < 0 || selD >= dn) selD = 0;
 
@@ -2329,12 +2408,10 @@
           var dSvg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">';
           dSvg += '<line x1="20" y1="' + dTopPad + '" x2="' + (W - 20) + '" y2="' + dTopPad + '" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>';
           dSvg += '<line x1="20" y1="' + (H - dBotPad) + '" x2="' + (W - 20) + '" y2="' + (H - dBotPad) + '" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4"/>';
-
-          /* Shaded diurnal range band between High & Low */
           dSvg += '<path d="' + bandD + '" fill="#38bdf8" fill-opacity="0.12" stroke="none"/>';
 
           for (i = 0; i < dn; i++) {
-            dSvg += '<line x1="' + hiPts[i].x.toFixed(1) + '" y1="' + hiPts[i].y.toFixed(1) +
+            dSvg += '<line id="chart-dvl-' + i + '" x1="' + hiPts[i].x.toFixed(1) + '" y1="' + hiPts[i].y.toFixed(1) +
               '" x2="' + loPts[i].x.toFixed(1) + '" y2="' + loPts[i].y.toFixed(1) +
               '" stroke="' + (i === selD ? '#fde047' : '#334155') + '" stroke-width="1.5" stroke-dasharray="2 3"/>';
           }
@@ -2342,15 +2419,14 @@
           dSvg += '<path d="' + hiCurve + '" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>';
           dSvg += '<path d="' + loCurve + '" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>';
 
+          dSvg += '<circle id="chart-sel-halo1" cx="' + hiPts[selD].x.toFixed(1) + '" cy="' + hiPts[selD].y.toFixed(1) + '" r="9" fill="#fbbf24" fill-opacity="0.25"/>';
+          dSvg += '<circle id="chart-sel-halo2" cx="' + loPts[selD].x.toFixed(1) + '" cy="' + loPts[selD].y.toFixed(1) + '" r="9" fill="#38bdf8" fill-opacity="0.25"/>';
+
           for (i = 0; i < dn; i++) {
             var hp = hiPts[i], lp = loPts[i];
             var dSelected = (i === selD);
-            if (dSelected) {
-              dSvg += '<circle cx="' + hp.x.toFixed(1) + '" cy="' + hp.y.toFixed(1) + '" r="9" fill="#fbbf24" fill-opacity="0.25"/>';
-              dSvg += '<circle cx="' + lp.x.toFixed(1) + '" cy="' + lp.y.toFixed(1) + '" r="9" fill="#38bdf8" fill-opacity="0.25"/>';
-            }
-            dSvg += '<circle cx="' + hp.x.toFixed(1) + '" cy="' + hp.y.toFixed(1) + '" r="' + (dSelected ? '5.2' : '4.2') + '" fill="#fbbf24" stroke="#0b1222" stroke-width="2"/>';
-            dSvg += '<circle cx="' + lp.x.toFixed(1) + '" cy="' + lp.y.toFixed(1) + '" r="' + (dSelected ? '5.2' : '4.2') + '" fill="#38bdf8" stroke="#0b1222" stroke-width="2"/>';
+            dSvg += '<circle id="chart-hdt-' + i + '" cx="' + hp.x.toFixed(1) + '" cy="' + hp.y.toFixed(1) + '" r="' + (dSelected ? '5.2' : '4.2') + '" fill="#fbbf24" stroke="#0b1222" stroke-width="2"/>';
+            dSvg += '<circle id="chart-ldt-' + i + '" cx="' + lp.x.toFixed(1) + '" cy="' + lp.y.toFixed(1) + '" r="' + (dSelected ? '5.2' : '4.2') + '" fill="#38bdf8" stroke="#0b1222" stroke-width="2"/>';
 
             dSvg += '<text x="' + hp.x.toFixed(1) + '" y="' + Math.max(13, hp.y - 9).toFixed(1) +
               '" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700" font-family="-apple-system, sans-serif">' +
@@ -2371,12 +2447,7 @@
               '<span class="trend-legend-item"><span class="legend-dot" style="background-color:#38bdf8;"></span>每日最低溫</span>' +
               '<span>5 日氣溫範圍 ' + Math.round(dMin) + '° ~ ' + Math.round(dMax) + '°</span>';
           }
-          if (focusEl && dArr[selD]) {
-            var di = dArr[selD];
-            var dw = getWmoInfo(di.code, 1);
-            focusEl.textContent = di.label + '（' + dw.text + '）：最高 ' + Math.round(highs[selD]) + '° / 最低 ' +
-              Math.round(lows[selD]) + '°・降雨機率 ' + Math.round(di.rainProb || 0) + '%';
-          }
+          updateFocusReadout();
         }
       }
 
@@ -2427,46 +2498,12 @@
           dailyContainer.innerHTML = dHtml;
         }
 
-        var trendSvgEl = document.getElementById('el-trend-svg');
-        if (trendSvgEl) {
-          trendSvgEl.addEventListener('click', function (ev) {
-            var hit = findAttrTarget(ev.target || ev.srcElement, 'data-chart-idx', trendSvgEl);
-            if (!hit) return;
-            var idx = parseInt(hit.getAttribute('data-chart-idx'), 10);
-            if (!isNaN(idx)) {
-              if (state.activeTab === 'hourly') state.selectedHourlyIdx = idx;
-              else state.selectedDailyIdx = idx;
-              renderForecastStrips();
-            }
-          });
-        }
+        syncTabVisibilityAndChart();
+      }
 
-        var hRowEl = document.getElementById('el-hourly-row');
-        if (hRowEl) {
-          hRowEl.addEventListener('click', function (ev) {
-            var card = findAttrTarget(ev.target || ev.srcElement, 'data-slot-idx', hRowEl);
-            if (!card) return;
-            var idx = parseInt(card.getAttribute('data-slot-idx'), 10);
-            if (!isNaN(idx)) {
-              state.selectedHourlyIdx = idx;
-              renderForecastStrips();
-            }
-          });
-        }
-
-        var dRowEl = document.getElementById('el-daily-row');
-        if (dRowEl) {
-          dRowEl.addEventListener('click', function (ev) {
-            var card = findAttrTarget(ev.target || ev.srcElement, 'data-slot-idx', dRowEl);
-            if (!card) return;
-            var idx = parseInt(card.getAttribute('data-slot-idx'), 10);
-            if (!isNaN(idx)) {
-              state.selectedDailyIdx = idx;
-              renderForecastStrips();
-            }
-          });
-        }
-
+      function syncTabVisibilityAndChart() {
+        var hourlyContainer = document.getElementById('el-hourly-row');
+        var dailyContainer = document.getElementById('el-daily-row');
         var tabH = document.getElementById('tab-hourly');
         var tabD = document.getElementById('tab-daily');
         if (state.activeTab === 'hourly') {
@@ -3058,7 +3095,57 @@
         document.body.className = document.body.className.replace(/\s*modal-locked/g, '');
       }
 
+      var controlsBound = false;
+
       function bindControls() {
+        if (controlsBound) return;
+        controlsBound = true;
+
+        var trendSvgEl = document.getElementById('el-trend-svg');
+        if (trendSvgEl) {
+          trendSvgEl.addEventListener('click', function (ev) {
+            var hit = findAttrTarget(ev.target || ev.srcElement, 'data-chart-idx', trendSvgEl);
+            if (!hit) return;
+            var idx = parseInt(hit.getAttribute('data-chart-idx'), 10);
+            if (!isNaN(idx)) {
+              if (state.activeTab === 'hourly') {
+                if (state.selectedHourlyIdx === idx) return;
+                state.selectedHourlyIdx = idx;
+              } else {
+                if (state.selectedDailyIdx === idx) return;
+                state.selectedDailyIdx = idx;
+              }
+              applySelectionHighlightInPlace();
+            }
+          });
+        }
+
+        var hRowEl = document.getElementById('el-hourly-row');
+        if (hRowEl) {
+          hRowEl.addEventListener('click', function (ev) {
+            var card = findAttrTarget(ev.target || ev.srcElement, 'data-slot-idx', hRowEl);
+            if (!card) return;
+            var idx = parseInt(card.getAttribute('data-slot-idx'), 10);
+            if (!isNaN(idx) && state.selectedHourlyIdx !== idx) {
+              state.selectedHourlyIdx = idx;
+              applySelectionHighlightInPlace();
+            }
+          });
+        }
+
+        var dRowEl = document.getElementById('el-daily-row');
+        if (dRowEl) {
+          dRowEl.addEventListener('click', function (ev) {
+            var card = findAttrTarget(ev.target || ev.srcElement, 'data-slot-idx', dRowEl);
+            if (!card) return;
+            var idx = parseInt(card.getAttribute('data-slot-idx'), 10);
+            if (!isNaN(idx) && state.selectedDailyIdx !== idx) {
+              state.selectedDailyIdx = idx;
+              applySelectionHighlightInPlace();
+            }
+          });
+        }
+
         var btnDist = document.getElementById('btn-district');
         if (btnDist) {
           btnDist.addEventListener('click', function () {
@@ -3126,16 +3213,18 @@
         var tabH = document.getElementById('tab-hourly');
         if (tabH) {
           tabH.addEventListener('click', function () {
+            if (state.activeTab === 'hourly') return;
             state.activeTab = 'hourly';
-            renderForecastStrips();
+            syncTabVisibilityAndChart();
           });
         }
 
         var tabD = document.getElementById('tab-daily');
         if (tabD) {
           tabD.addEventListener('click', function () {
+            if (state.activeTab === 'daily') return;
             state.activeTab = 'daily';
-            renderForecastStrips();
+            syncTabVisibilityAndChart();
           });
         }
 
