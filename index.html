@@ -19,18 +19,24 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
-      background-color: #070b12;
+      background-color: #050811;
+      background-image: -webkit-radial-gradient(50% 0%, circle farthest-corner, #0f1b33 0%, #050811 68%);
+      background-image: radial-gradient(circle at 50% 0%, #0f1b33 0%, #050811 68%);
       color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
     body.night-active {
-      background-color: #030508;
+      background-color: #020408;
+      background-image: none;
       color: #cbd5e1;
     }
+    body.modal-locked {
+      overflow: hidden;
+    }
 
-    /* Night low-brightness overlay (pointer-events none so touch always works) */
+    /* Night low-brightness overlay */
     #night-dimmer {
       position: fixed;
       top: 0;
@@ -45,11 +51,11 @@
       transition: opacity 0.45s ease;
     }
 
-    /* Subtle anti-burn-in pixel shift wrapper */
+    /* Main Kiosk Container tuned for 1024x768 4:3 iPad Air Landscape */
     #kiosk-shell {
       position: relative;
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       min-height: 100vh;
       margin: 0 auto;
       padding: 12px 18px 10px 18px;
@@ -80,37 +86,40 @@
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #1e293b;
-      margin-bottom: 9px;
+      padding: 4px 2px 10px 2px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      margin-bottom: 10px;
     }
     .clock-group {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
-      -webkit-box-align: baseline;
-      -webkit-align-items: baseline;
-      align-items: baseline;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
     }
     .clock-time {
-      font-size: 46px;
-      font-weight: 700;
-      letter-spacing: -1.5px;
+      font-size: 50px;
+      font-weight: 800;
+      letter-spacing: -1.8px;
       line-height: 1;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
-      margin-right: 14px;
+      margin-right: 16px;
+      text-shadow: 0 2px 14px rgba(56, 189, 248, 0.18);
     }
     body.night-active .clock-time {
       color: #fde68a;
+      text-shadow: none;
     }
     .clock-sec {
-      font-size: 24px;
-      font-weight: 600;
-      color: #94a3b8;
-      margin-left: 3px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #64748b;
+      margin-left: 4px;
+      letter-spacing: -0.5px;
     }
     .date-stack {
       display: -webkit-box;
@@ -121,15 +130,16 @@
       flex-direction: column;
     }
     .date-main {
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 17px;
+      font-weight: 700;
       color: #e2e8f0;
       line-height: 1.25;
+      letter-spacing: 0.2px;
     }
     .status-line {
-      font-size: 13px;
+      font-size: 12px;
       color: #94a3b8;
-      margin-top: 2px;
+      margin-top: 3px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -143,13 +153,16 @@
       height: 8px;
       border-radius: 50%;
       background-color: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
       margin-right: 6px;
     }
     .status-dot.warn {
       background-color: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
     }
     .status-dot.loading {
       background-color: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
     }
 
     .action-bar {
@@ -161,21 +174,21 @@
       align-items: center;
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
-      margin-top: 4px;
     }
     .kiosk-btn {
       appearance: none;
       -webkit-appearance: none;
-      background-color: #131c2e;
+      background-color: #111a2e;
+      background-image: -webkit-linear-gradient(top, #17233d 0%, #0f172a 100%);
+      background-image: linear-gradient(to bottom, #17233d 0%, #0f172a 100%);
       color: #e2e8f0;
-      border: 1px solid #2a3952;
-      border-radius: 12px;
+      border: 1px solid #283a5e;
+      border-radius: 13px;
       padding: 10px 14px;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       margin-left: 8px;
-      margin-bottom: 4px;
       display: -webkit-inline-box;
       display: -webkit-inline-flex;
       display: inline-flex;
@@ -183,20 +196,24 @@
       -webkit-align-items: center;
       align-items: center;
       line-height: 1.1;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 10px rgba(0, 0, 0, 0.25);
     }
     .kiosk-btn:active {
-      background-color: #1e2d47;
+      background-image: none;
+      background-color: #1e2f52;
     }
     .kiosk-btn.loc-btn {
-      background-color: #172554;
+      background-image: -webkit-linear-gradient(top, #1d356b 0%, #132347 100%);
+      background-image: linear-gradient(to bottom, #1d356b 0%, #132347 100%);
       border-color: #3b82f6;
-      color: #dbeafe;
+      color: #eff6ff;
       margin-left: 0;
     }
     .kiosk-btn.night-on {
-      background-color: #291d09;
+      background-image: -webkit-linear-gradient(top, #3b2609 0%, #241705 100%);
+      background-image: linear-gradient(to bottom, #3b2609 0%, #241705 100%);
       border-color: #d97706;
-      color: #fcd34d;
+      color: #fde68a;
     }
     .btn-ico {
       width: 16px;
@@ -205,34 +222,36 @@
       vertical-align: middle;
     }
 
-    /* Main Two-Column Hero Grid (Margins instead of flex gap for iOS 12) */
+    /* Main Two-Column Hero Grid */
     .hero-grid {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
-      margin-left: -8px;
-      margin-right: -8px;
+      margin-left: -7px;
+      margin-right: -7px;
       -webkit-box-flex: 1;
       -webkit-flex: 1 1 auto;
       flex: 1 1 auto;
     }
     .hero-col {
       width: 50%;
-      padding-left: 8px;
-      padding-right: 8px;
-      margin-bottom: 9px;
+      padding-left: 7px;
+      padding-right: 7px;
+      margin-bottom: 10px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
     }
     .panel-card {
       width: 100%;
-      background-color: #0f172a;
-      border: 2px solid #1e293b;
-      border-radius: 18px;
-      padding: 13px 18px;
+      background-color: #0d1526;
+      background-image: -webkit-linear-gradient(top, #131f38 0%, #0b1222 100%);
+      background-image: linear-gradient(to bottom, #131f38 0%, #0b1222 100%);
+      border: 1.5px solid #1f3154;
+      border-radius: 22px;
+      padding: 14px 18px 14px 18px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -242,10 +261,17 @@
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 28px rgba(0, 0, 0, 0.45);
     }
-    body.night-active .panel-card {
-      background-color: #090d16;
+    #card-weather {
+      border-color: #243b63;
+      background-image: -webkit-radial-gradient(85% 20%, circle farthest-corner, rgba(56, 189, 248, 0.11) 0%, rgba(19, 31, 56, 0.96) 52%, #0b1222 100%);
+      background-image: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.11) 0%, rgba(19, 31, 56, 0.96) 52%, #0b1222 100%);
+    }
+    body.night-active .panel-card,
+    body.night-active #card-weather {
+      background-color: #080c15;
+      background-image: none;
     }
 
     .card-head {
@@ -258,25 +284,26 @@
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
     .card-label {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #94a3b8;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
     .pill-tag {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      background-color: #1e293b;
+      background-color: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       color: #e2e8f0;
     }
 
-    /* Left Card: Weather & Temperature */
+    /* Left Card: Giant Temperature & Volumetric Weather Icon */
     .weather-main-row {
       display: -webkit-box;
       display: -webkit-flex;
@@ -287,7 +314,7 @@
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      margin: 2px 0 8px 0;
+      margin: 4px 0 10px 0;
     }
     .temp-big-wrap {
       display: -webkit-box;
@@ -298,22 +325,27 @@
       align-items: flex-start;
     }
     .temp-giant {
-      font-size: 68px;
+      font-size: 102px;
       font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -3px;
+      line-height: 0.9;
+      letter-spacing: -4.5px;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
+      text-shadow: 0 6px 26px rgba(56, 189, 248, 0.22);
     }
     body.night-active .temp-giant {
       color: #f8fafc;
+      text-shadow: none;
     }
     .temp-unit {
-      font-size: 30px;
-      font-weight: 700;
+      font-size: 34px;
+      font-weight: 800;
       color: #38bdf8;
-      margin-left: 4px;
+      margin-left: 5px;
       margin-top: 6px;
+    }
+    body.night-active .temp-unit {
+      color: #f59e0b;
     }
     .weather-visual {
       text-align: right;
@@ -328,78 +360,82 @@
       align-items: flex-end;
     }
     .weather-svg-lg {
-      width: 64px;
-      height: 64px;
+      width: 82px;
+      height: 82px;
     }
     .weather-desc {
       font-size: 22px;
-      font-weight: 700;
-      color: #f1f5f9;
-      margin-top: 4px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-top: 2px;
+      letter-spacing: 0.3px;
     }
     .weather-hilo {
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       color: #94a3b8;
       margin-top: 2px;
     }
 
-    /* 2x2 Sub-metric Mini Tiles */
+    /* Sleek 1x4 Horizontal Sub-Metric Dock (saves vertical space for giant 102px temp) */
     .sub-grid {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
-      margin-left: -5px;
-      margin-right: -5px;
+      margin-left: -4px;
+      margin-right: -4px;
     }
     .sub-cell {
-      width: 50%;
-      padding: 4px;
+      width: 25%;
+      padding: 3px 4px;
     }
     .sub-box {
-      background-color: #152038;
-      border: 1px solid #233252;
-      border-radius: 14px;
-      padding: 8px 12px;
+      background-color: rgba(15, 24, 44, 0.85);
+      border: 1px solid rgba(51, 73, 112, 0.55);
+      border-radius: 13px;
+      padding: 8px 10px;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
-      -webkit-box-align: center;
-      -webkit-align-items: center;
-      align-items: center;
-      -webkit-box-pack: justify;
-      -webkit-justify-content: space-between;
-      justify-content: space-between;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-align: start;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
     }
     body.night-active .sub-box {
-      background-color: #0e1526;
-      border-color: #1c2740;
+      background-color: #0b1120;
+      border-color: #1a253d;
     }
     .sub-name {
-      font-size: 14px;
+      font-size: 12px;
       color: #94a3b8;
-      font-weight: 600;
+      font-weight: 700;
+      margin-bottom: 3px;
+      white-space: nowrap;
     }
     .sub-val {
-      font-size: 22px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
       color: #f8fafc;
+      line-height: 1.05;
       font-variant-numeric: tabular-nums;
     }
     .sub-unit {
-      font-size: 13px;
-      font-weight: 600;
-      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
       margin-left: 2px;
     }
 
     /* Right Card: Air Quality AQI & PM2.5 */
-    .aqi-card-good { border-color: #16a34a; }
-    .aqi-card-mod { border-color: #ca8a04; }
-    .aqi-card-sens { border-color: #ea580c; }
-    .aqi-card-bad { border-color: #dc2626; }
+    .aqi-card-good { border-color: #16a34a; box-shadow: inset 0 1px 0 rgba(74, 222, 128, 0.16), 0 12px 28px rgba(0, 0, 0, 0.45); }
+    .aqi-card-mod { border-color: #ca8a04; box-shadow: inset 0 1px 0 rgba(250, 204, 21, 0.16), 0 12px 28px rgba(0, 0, 0, 0.45); }
+    .aqi-card-sens { border-color: #ea580c; box-shadow: inset 0 1px 0 rgba(251, 146, 60, 0.18), 0 12px 28px rgba(0, 0, 0, 0.45); }
+    .aqi-card-bad { border-color: #dc2626; box-shadow: inset 0 1px 0 rgba(248, 113, 113, 0.2), 0 12px 28px rgba(0, 0, 0, 0.45); }
     .aqi-card-verybad { border-color: #9333ea; }
     .aqi-card-haz { border-color: #be123c; }
 
@@ -416,10 +452,10 @@
       margin: 2px 0 6px 0;
     }
     .aqi-giant {
-      font-size: 68px;
+      font-size: 90px;
       font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -3px;
+      line-height: 0.9;
+      letter-spacing: -3.8px;
       font-variant-numeric: tabular-nums;
     }
     .aqi-summary-box {
@@ -428,15 +464,16 @@
     }
     .aqi-level-badge {
       display: inline-block;
-      padding: 7px 16px;
+      padding: 6px 16px;
       border-radius: 12px;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
-      color: #05080f;
-      margin-bottom: 6px;
+      color: #04070e;
+      margin-bottom: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
     .aqi-advice {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: #cbd5e1;
       line-height: 1.35;
@@ -449,7 +486,7 @@
     .aqi-track {
       position: relative;
       width: 100%;
-      height: 12px;
+      height: 11px;
       border-radius: 999px;
       overflow: visible;
       background: -webkit-linear-gradient(left, #22c55e 0%, #22c55e 17%, #eab308 17%, #eab308 33%, #f97316 33%, #f97316 50%, #ef4444 50%, #ef4444 67%, #a855f7 67%, #a855f7 85%, #be123c 85%, #be123c 100%);
@@ -458,13 +495,13 @@
     .aqi-pointer {
       position: absolute;
       top: -5px;
-      width: 22px;
-      height: 22px;
-      margin-left: -11px;
+      width: 21px;
+      height: 21px;
+      margin-left: -10.5px;
       border-radius: 50%;
       background-color: #ffffff;
       border: 4px solid #0f172a;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.75);
       -webkit-transition: left 0.5s ease;
       transition: left 0.5s ease;
     }
@@ -477,19 +514,23 @@
       justify-content: space-between;
       font-size: 11px;
       color: #64748b;
-      margin-top: 5px;
-      font-weight: 600;
+      margin-top: 4px;
+      font-weight: 700;
     }
 
-    /* Bottom Forecast Strip */
+    /* Bottom Forecast Panel */
     .forecast-panel {
-      background-color: #0f172a;
-      border: 1px solid #1e293b;
+      background-color: #0d1526;
+      background-image: -webkit-linear-gradient(top, #121d34 0%, #0a101f 100%);
+      background-image: linear-gradient(to bottom, #121d34 0%, #0a101f 100%);
+      border: 1.5px solid #1e2f50;
       border-radius: 20px;
-      padding: 11px 15px 12px 15px;
+      padding: 10px 15px 11px 15px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.4);
     }
     body.night-active .forecast-panel {
-      background-color: #090d16;
+      background-color: #080c15;
+      background-image: none;
     }
     .forecast-header {
       display: -webkit-box;
@@ -503,14 +544,14 @@
       justify-content: space-between;
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .tab-group {
       display: -webkit-inline-box;
       display: -webkit-inline-flex;
       display: inline-flex;
-      background-color: #080d18;
-      border: 1px solid #1e293b;
+      background-color: #070b14;
+      border: 1px solid #1f2e4d;
       border-radius: 12px;
       padding: 3px;
     }
@@ -522,17 +563,18 @@
       color: #94a3b8;
       font-size: 14px;
       font-weight: 700;
-      padding: 7px 14px;
+      padding: 6px 14px;
       border-radius: 9px;
       cursor: pointer;
     }
     .tab-btn.active {
-      background-color: #1e293b;
+      background-color: #1e3358;
       color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
     .out-tip {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       color: #93c5fd;
     }
     body.night-active .out-tip {
@@ -540,14 +582,14 @@
     }
 
     .trend-chart-box {
-      background-color: #0b1222;
-      border: 1px solid #1c2942;
+      background-color: rgba(8, 13, 25, 0.78);
+      border: 1px solid #1b2945;
       border-radius: 14px;
       padding: 6px 6px 2px 6px;
       margin-bottom: 7px;
     }
     body.night-active .trend-chart-box {
-      background-color: #070b14;
+      background-color: #060a12;
       border-color: #151f33;
     }
     .trend-meta-bar {
@@ -562,7 +604,7 @@
       justify-content: space-between;
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
-      padding: 0 6px 4px 6px;
+      padding: 0 6px 3px 6px;
       font-size: 12px;
       font-weight: 700;
       color: #94a3b8;
@@ -584,11 +626,11 @@
       margin-right: 5px;
     }
     .trend-focus-pill {
-      color: #e2e8f0;
-      background-color: #141e33;
-      border: 1px solid #253659;
+      color: #f1f5f9;
+      background-color: #13203b;
+      border: 1px solid #28406e;
       border-radius: 999px;
-      padding: 2px 10px;
+      padding: 2px 11px;
       font-size: 12px;
       font-weight: 700;
     }
@@ -596,67 +638,68 @@
       width: 100%;
       display: block;
     }
-    .slot-card {
-      cursor: pointer;
-      -webkit-transition: border-color 0.2s ease, background-color 0.2s ease;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .slot-card.selected-slot {
-      border-color: #fbbf24;
-      background-color: #1b2845;
-    }
+
     .slots-row {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
-      margin-left: -5px;
-      margin-right: -5px;
+      margin-left: -4px;
+      margin-right: -4px;
     }
     .slot-item-8 {
       width: 12.5%;
-      padding: 4px 5px;
+      padding: 3px 4px;
     }
     .slot-item-5 {
       width: 20%;
-      padding: 4px 6px;
+      padding: 3px 5px;
     }
     .slot-card {
-      background-color: #141e33;
-      border: 1px solid #22304d;
+      background-color: rgba(18, 28, 50, 0.85);
+      border: 1px solid #213254;
       border-radius: 14px;
-      padding: 6px 5px;
+      padding: 6px 4px;
       text-align: center;
+      cursor: pointer;
+      -webkit-transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
     body.night-active .slot-card {
-      background-color: #0d1424;
-      border-color: #192338;
+      background-color: #0c1221;
+      border-color: #182238;
     }
     .slot-card.now-slot {
       border-color: #38bdf8;
-      background-color: #152542;
+      background-color: #152747;
+    }
+    .slot-card.selected-slot {
+      border-color: #fbbf24;
+      background-color: #1c2c4f;
+      box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.35);
     }
     .slot-time {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #cbd5e1;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .slot-icon {
-      width: 28px;
-      height: 28px;
-      margin: 0 auto 3px auto;
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 2px auto;
       display: block;
     }
     .slot-temp {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       color: #ffffff;
+      line-height: 1.1;
       font-variant-numeric: tabular-nums;
     }
     .slot-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #7dd3fc;
       margin-top: 2px;
@@ -666,20 +709,19 @@
       margin-top: 3px;
       padding: 1px 7px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #070b12;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #050811;
     }
 
-    /* Daily range bar */
     .day-cond {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #94a3b8;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       font-weight: 600;
     }
     .day-range {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -689,7 +731,11 @@
       font-weight: 600;
     }
 
-    /* Modal (Settings & District Switcher) */
+    /* ===============================================================
+       iOS 12 Landscape-Safe Tabbed Settings Modal
+       - NO align-items:center flex overflow clipping!
+       - ONE single touch scroll container (#el-modal-body) -> zero iOS 12 nested scroll lock!
+       =============================================================== */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -697,32 +743,31 @@
       right: 0;
       bottom: 0;
       left: 0;
-      background-color: rgba(2, 6, 15, 0.82);
+      background-color: rgba(2, 6, 15, 0.86);
       z-index: 800;
-      padding: 20px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      padding: 14px 18px;
+      overflow: hidden;
     }
     .modal-backdrop.open {
-      display: -webkit-box;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-box-align: center;
-      -webkit-align-items: center;
-      align-items: center;
-      -webkit-box-pack: center;
-      -webkit-justify-content: center;
-      justify-content: center;
+      display: block;
     }
     .modal-box {
       width: 100%;
-      max-width: 680px;
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 22px;
-      padding: 22px 24px;
+      max-width: 880px;
+      margin: 0 auto;
+      background-color: #0e1628;
+      border: 1.5px solid #334870;
+      border-radius: 20px;
       color: #f1f5f9;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.82);
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      max-height: 94vh;
+      overflow: hidden;
     }
     .modal-top {
       display: -webkit-box;
@@ -734,32 +779,84 @@
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      padding: 14px 20px 10px 20px;
+      border-bottom: 1px solid #1e2d4a;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
     }
     .modal-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       margin: 0;
+      color: #ffffff;
     }
     .close-btn {
       appearance: none;
       -webkit-appearance: none;
-      background-color: #1e293b;
+      background-color: #1e2f4f;
       color: #f8fafc;
-      border: 1px solid #334155;
+      border: 1px solid #3b5587;
       border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 15px;
+      padding: 8px 16px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
-    .sec-title {
+    .modal-tabs-bar {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      background-color: #080d19;
+      padding: 8px 20px;
+      border-bottom: 1px solid #1e2d4a;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+    .mtab-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #111b30;
+      color: #94a3b8;
+      border: 1px solid #233457;
+      border-radius: 10px;
+      padding: 9px 16px;
       font-size: 14px;
       font-weight: 700;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+    .mtab-btn.active {
+      background-color: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    /* Single Momentum Scroll Area for iOS 12 Touch */
+    .modal-body {
+      padding: 14px 20px 18px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1 1 auto;
+      flex: 1 1 auto;
+    }
+    .mtab-pane {
+      display: none;
+    }
+    .mtab-pane.active {
+      display: block;
+    }
+
+    .sec-title {
+      font-size: 13.5px;
+      font-weight: 700;
       color: #94a3b8;
-      margin: 14px 0 8px 0;
+      margin: 10px 0 7px 0;
+    }
+    .sec-title:first-child {
+      margin-top: 0;
     }
     .pill-grid {
       display: -webkit-box;
@@ -773,11 +870,11 @@
     .opt-btn {
       appearance: none;
       -webkit-appearance: none;
-      background-color: #162036;
+      background-color: #16223b;
       color: #cbd5e1;
-      border: 1px solid #2b3b5c;
+      border: 1px solid #2b3e66;
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       font-size: 14px;
       font-weight: 700;
       margin: 4px;
@@ -801,8 +898,8 @@
       -webkit-box-flex: 1;
       -webkit-flex: 1 1 auto;
       flex: 1 1 auto;
-      background-color: #090e1a;
-      border: 1px solid #334155;
+      background-color: #080d18;
+      border: 1px solid #334870;
       border-radius: 10px;
       color: #f8fafc;
       font-size: 14px;
@@ -820,43 +917,38 @@
     .reg-tab {
       appearance: none;
       -webkit-appearance: none;
-      background-color: #0b1222;
+      background-color: #09101f;
       color: #94a3b8;
-      border: 1px solid #1e293b;
+      border: 1px solid #1e2d4a;
       border-radius: 8px;
-      padding: 6px 11px;
+      padding: 7px 13px;
       font-size: 13px;
       font-weight: 700;
       margin: 3px;
       cursor: pointer;
     }
     .reg-tab.active {
-      background-color: #1e293b;
-      border-color: #475569;
+      background-color: #1e3358;
+      border-color: #4b70b2;
       color: #ffffff;
     }
+    /* No nested overflow-y inside modal-body -> eliminates iOS 12 touch scroll trap! */
     .county-box {
-      max-height: 118px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      background-color: #0a101d;
-      border: 1px solid #1e293b;
+      background-color: #09101f;
+      border: 1px solid #1b2945;
       border-radius: 12px;
-      padding: 6px;
+      padding: 6px 8px;
       margin-bottom: 8px;
     }
     .town-box {
-      max-height: 168px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      background-color: #0a101d;
-      border: 1px solid #1e293b;
+      background-color: #09101f;
+      border: 1px solid #1b2945;
       border-radius: 12px;
-      padding: 6px;
+      padding: 6px 8px;
     }
     .opt-btn.county-btn {
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 7px 11px;
+      font-size: 13.5px;
     }
     .opt-btn.county-btn.selected {
       background-color: #0f766e;
@@ -865,7 +957,7 @@
     }
     .opt-btn.town-btn {
       padding: 8px 11px;
-      font-size: 13px;
+      font-size: 13.5px;
     }
     .zip-sub {
       font-size: 11px;
@@ -885,35 +977,35 @@
       margin-top: 8px;
     }
     .coord-input {
-      background-color: #090e1a;
-      border: 1px solid #334155;
+      background-color: #080d18;
+      border: 1px solid #334870;
       border-radius: 10px;
       color: #f8fafc;
       font-size: 14px;
       padding: 9px 11px;
-      width: 135px;
+      width: 145px;
       margin-right: 8px;
       margin-bottom: 6px;
     }
     .guide-box {
-      background-color: #0a101d;
-      border: 1px solid #1e293b;
+      background-color: #09101f;
+      border: 1px solid #1e2d4a;
       border-radius: 14px;
-      padding: 12px 14px;
-      margin-top: 14px;
-      font-size: 13px;
-      line-height: 1.55;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.65;
       color: #cbd5e1;
     }
 
     /* Toast Banner */
     #toast-msg {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       -webkit-transform: translateX(-50%);
       transform: translateX(-50%);
-      background-color: #1e293b;
+      background-color: #172542;
       color: #f8fafc;
       border: 1px solid #38bdf8;
       border-radius: 999px;
@@ -925,7 +1017,7 @@
       pointer-events: none;
       -webkit-transition: opacity 0.25s ease;
       transition: opacity 0.25s ease;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
     }
     #toast-msg.visible {
       opacity: 1;
@@ -942,20 +1034,23 @@
       flex-wrap: wrap;
       font-size: 11px;
       color: #475569;
-      margin-top: 5px;
+      margin-top: 4px;
       padding: 0 4px;
     }
 
-    /* Responsive Breakpoints (Mobile / Narrow Side Panel vs iPad Landscape) */
-    @media (max-width: 820px) {
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
       .hero-col {
         width: 100%;
       }
       .clock-time {
-        font-size: 42px;
+        font-size: 40px;
       }
-      .temp-giant, .aqi-giant {
-        font-size: 68px;
+      .temp-giant {
+        font-size: 84px;
+      }
+      .aqi-giant {
+        font-size: 74px;
       }
       .slot-item-8 {
         width: 25%;
@@ -964,21 +1059,32 @@
         width: 33.3333%;
       }
     }
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       #kiosk-shell {
-        padding: 12px;
+        padding: 10px 12px;
       }
       .clock-time {
-        font-size: 36px;
+        font-size: 34px;
       }
-      .temp-giant, .aqi-giant {
-        font-size: 56px;
+      .temp-giant {
+        font-size: 70px;
+      }
+      .aqi-giant {
+        font-size: 62px;
+      }
+      .sub-cell {
+        width: 50%;
       }
       .slot-item-8 {
         width: 50%;
       }
       .slot-item-5 {
         width: 50%;
+      }
+      .mtab-btn {
+        padding: 7px 10px;
+        font-size: 13px;
+        margin-bottom: 4px;
       }
     }
   </style>
@@ -1158,67 +1264,83 @@
     </footer>
   </div>
 
-  <!-- Settings & District Switcher Modal -->
+  <!-- Settings & District Switcher Modal (Landscape Tabbed & Single Touch-Scroller for iOS 12) -->
   <div class="modal-backdrop" id="modal-settings">
-    <div class="modal-box">
+    <div class="modal-box" id="el-modal-box">
       <div class="modal-top">
-        <h2 class="modal-title">看板設定與全臺 368 鄉鎮市區切換</h2>
+        <h2 class="modal-title">看板設定與全臺行政區切換</h2>
         <button type="button" class="close-btn" id="btn-close-modal">完成關閉</button>
       </div>
 
-      <div class="sec-title">1. 選擇全臺 22 縣市與 368 鄉鎮市區（點擊鄉鎮市區立即更新）</div>
-      <div class="tw-search-row">
-        <input type="text" class="tw-search-input" id="inp-tw-search" placeholder="快搜全臺鄉鎮市區、縣市或 3 碼郵遞區號（例：西屯、板橋、鹿港、407、恆春）">
-        <button type="button" class="close-btn" id="btn-clear-search">清除</button>
-      </div>
-      <div class="region-tabs" id="el-region-tabs">
-        <button type="button" class="reg-tab active" data-reg="all">全部縣市 (22)</button>
-        <button type="button" class="reg-tab" data-reg="N">北部</button>
-        <button type="button" class="reg-tab" data-reg="C">中部</button>
-        <button type="button" class="reg-tab" data-reg="S">南部</button>
-        <button type="button" class="reg-tab" data-reg="E">東部・離島</button>
-      </div>
-      <div class="county-box">
-        <div class="pill-grid" id="el-county-pills"></div>
-      </div>
-      <div class="sec-title" id="el-town-heading" style="margin-top:6px;">臺中市轄區列表（點擊切換）</div>
-      <div class="town-box">
-        <div class="pill-grid" id="el-district-pills"></div>
+      <div class="modal-tabs-bar" id="el-modal-tabs">
+        <button type="button" class="mtab-btn active" data-mtab="loc">1. 切換行政區 (368 區)</button>
+        <button type="button" class="mtab-btn" data-mtab="display">2. 夜間微光與單位</button>
+        <button type="button" class="mtab-btn" data-mtab="custom">3. 自訂座標與常駐教學</button>
       </div>
 
-      <div class="sec-title">或輸入自訂經緯度座標（WGS84）</div>
-      <div class="coord-form">
-        <input type="text" class="coord-input" id="inp-custom-name" placeholder="名稱 (例：自家)">
-        <input type="number" step="0.0001" class="coord-input" id="inp-custom-lat" placeholder="緯度 24.1475">
-        <input type="number" step="0.0001" class="coord-input" id="inp-custom-lon" placeholder="經度 120.6759">
-        <button type="button" class="opt-btn selected" id="btn-apply-custom">套用自訂座標</button>
-      </div>
+      <div class="modal-body" id="el-modal-body">
+        <!-- Tab 1: All 22 Counties & 368 Townships -->
+        <div class="mtab-pane active" id="mpane-loc">
+          <div class="tw-search-row">
+            <input type="text" class="tw-search-input" id="inp-tw-search" placeholder="快搜全臺鄉鎮市區、縣市或 3 碼郵遞區號（例：北屯、板橋、鹿港、406、恆春）">
+            <button type="button" class="close-btn" id="btn-clear-search">清除</button>
+          </div>
+          <div class="region-tabs" id="el-region-tabs">
+            <button type="button" class="reg-tab active" data-reg="all">全部縣市 (22)</button>
+            <button type="button" class="reg-tab" data-reg="N">北部</button>
+            <button type="button" class="reg-tab" data-reg="C">中部</button>
+            <button type="button" class="reg-tab" data-reg="S">南部</button>
+            <button type="button" class="reg-tab" data-reg="E">東部・離島</button>
+          </div>
+          <div class="county-box">
+            <div class="pill-grid" id="el-county-pills"></div>
+          </div>
+          <div class="sec-title" id="el-town-heading">臺中市轄區列表（點擊切換）</div>
+          <div class="town-box">
+            <div class="pill-grid" id="el-district-pills"></div>
+          </div>
+        </div>
 
-      <div class="sec-title">2. 夜間低亮度護眼模式（預設 23:00 至 06:30 自動調暗）</div>
-      <div class="pill-grid" id="el-nightmode-pills">
-        <button type="button" class="opt-btn" data-night="auto">自動夜間 (23:00–06:30)</button>
-        <button type="button" class="opt-btn" data-night="on">常駐夜間微光（立即測試）</button>
-        <button type="button" class="opt-btn" data-night="off">常駐日間高對比</button>
-      </div>
+        <!-- Tab 2: Night Low-Brightness Mode & Units -->
+        <div class="mtab-pane" id="mpane-display">
+          <div class="sec-title">夜間低亮度護眼模式（預設 23:00 至 06:30 自動調暗）</div>
+          <div class="pill-grid" id="el-nightmode-pills">
+            <button type="button" class="opt-btn" data-night="auto">自動夜間 (23:00–06:30)</button>
+            <button type="button" class="opt-btn" data-night="on">常駐夜間微光（立即測試）</button>
+            <button type="button" class="opt-btn" data-night="off">常駐日間高對比</button>
+          </div>
 
-      <div class="sec-title">夜間微光遮罩減光強度</div>
-      <div class="pill-grid" id="el-dimlevel-pills">
-        <button type="button" class="opt-btn" data-dim="0.35">輕度減光 (35%)</button>
-        <button type="button" class="opt-btn" data-dim="0.55">標準減光 (55%)</button>
-        <button type="button" class="opt-btn" data-dim="0.72">床頭深暗 (72%)</button>
-      </div>
+          <div class="sec-title" style="margin-top:16px;">夜間微光遮罩減光強度</div>
+          <div class="pill-grid" id="el-dimlevel-pills">
+            <button type="button" class="opt-btn" data-dim="0.35">輕度減光 (35%)</button>
+            <button type="button" class="opt-btn" data-dim="0.55">標準減光 (55%)</button>
+            <button type="button" class="opt-btn" data-dim="0.72">床頭深暗 (72%)</button>
+          </div>
 
-      <div class="sec-title">3. 溫度顯示單位</div>
-      <div class="pill-grid" id="el-unit-pills">
-        <button type="button" class="opt-btn" data-unit="C">攝氏 (°C)</button>
-        <button type="button" class="opt-btn" data-unit="F">華氏 (°F)</button>
-      </div>
+          <div class="sec-title" style="margin-top:16px;">溫度顯示單位</div>
+          <div class="pill-grid" id="el-unit-pills">
+            <button type="button" class="opt-btn" data-unit="C">攝氏 (°C)</button>
+            <button type="button" class="opt-btn" data-unit="F">華氏 (°F)</button>
+          </div>
+        </div>
 
-      <div class="guide-box">
-        <strong>初代 iPad Air (iOS 12) 全螢幕常駐 3 步驟：</strong><br>
-        1. 用 Safari 開啟本頁網址，點網址列旁「分享 → 加入主畫面」，從桌面新圖示開啟即隱藏網址列。<br>
-        2. 前往「設定 → 螢幕顯示與亮度 → 自動鎖定」改為「永不」，並可連按三下 Home 鍵啟動「引導使用模式」。<br>
-        3. 若 24 小時插電立於桌面，建議接上定時插座每日僅補電 2 至 3 小時，保護老電池不膨脹。
+        <!-- Tab 3: Custom Coordinates & iPad Air Guide -->
+        <div class="mtab-pane" id="mpane-custom">
+          <div class="sec-title">輸入自訂精確經緯度座標（WGS84）</div>
+          <div class="coord-form">
+            <input type="text" class="coord-input" id="inp-custom-name" placeholder="名稱 (例：自家)">
+            <input type="number" step="0.0001" class="coord-input" id="inp-custom-lat" placeholder="緯度 24.1840">
+            <input type="number" step="0.0001" class="coord-input" id="inp-custom-lon" placeholder="經度 120.7362">
+            <button type="button" class="opt-btn selected" id="btn-apply-custom">套用自訂座標</button>
+          </div>
+
+          <div class="guide-box">
+            <strong>初代 iPad Air (iOS 12) 全螢幕常駐 3 步驟：</strong><br>
+            1. 用 Safari 開啟本頁網址，點網址列旁「分享 → 加入主畫面」，從桌面新圖示開啟即隱藏網址列。<br>
+            2. 前往「設定 → 螢幕顯示與亮度 → 自動鎖定」改為「永不」，並可連按三下 Home 鍵啟動「引導使用模式」。<br>
+            3. 若 24 小時插電立於桌面，建議接上定時插座每日僅補電 2 至 3 小時，保護老電池不膨脹。
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1399,6 +1521,7 @@
         nightMode: 'auto', /* 'auto' | 'on' | 'off' */
         dimOpacity: 0.55,
         activeTab: 'hourly',
+        modalTab: 'loc',
         selectedHourlyIdx: 0,
         selectedDailyIdx: 0,
         isFetching: false,
@@ -1528,6 +1651,7 @@
       function seedFallbackForecast() {
         var now = getTaiwanDate();
         var baseHour = now.getHours();
+        state.weather.isDay = (baseHour >= 6 && baseHour < 18) ? 1 : 0;
         var hList = [];
         var i;
         var sampleOffsets = [0, -0.4, -1.1, -1.8, -1.5, -0.3, 1.2, 1.9];
@@ -1608,62 +1732,143 @@
         return { text: '多雲', kind: 'cloud' };
       }
 
+      var svgUidCounter = 0;
+
       function renderWeatherSvg(kind) {
+        svgUidCounter = (svgUidCounter + 1) % 100000;
+        var u = 'wx' + svgUidCounter;
+
         if (kind === 'sun') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<circle cx="32" cy="32" r="14" fill="#fbbf24"/>' +
-            '<g stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round">' +
-            '<line x1="32" y1="6" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="58"/>' +
-            '<line x1="6" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="58" y2="32"/>' +
-            '<line x1="13.6" y1="13.6" x2="17.8" y2="17.8"/><line x1="46.2" y1="46.2" x2="50.4" y2="50.4"/>' +
-            '<line x1="50.4" y1="13.6" x2="46.2" y2="17.8"/><line x1="17.8" y1="46.2" x2="13.6" y2="50.4"/>' +
-            '</g></svg>';
+            '<defs>' +
+            '<radialGradient id="' + u + '_s" cx="38%" cy="35%" r="65%">' +
+            '<stop offset="0%" stop-color="#fffbeb"/><stop offset="42%" stop-color="#fde047"/><stop offset="82%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/>' +
+            '</radialGradient></defs>' +
+            '<circle cx="32" cy="32" r="24" fill="#f59e0b" fill-opacity="0.14"/>' +
+            '<circle cx="32" cy="32" r="19" fill="#fbbf24" fill-opacity="0.20"/>' +
+            '<g stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round">' +
+            '<line x1="32" y1="5" x2="32" y2="11.5"/><line x1="32" y1="52.5" x2="32" y2="59"/>' +
+            '<line x1="5" y1="32" x2="11.5" y2="32"/><line x1="52.5" y1="32" x2="59" y2="32"/>' +
+            '<line x1="12.9" y1="12.9" x2="17.5" y2="17.5"/><line x1="46.5" y1="46.5" x2="51.1" y2="51.1"/>' +
+            '<line x1="51.1" y1="12.9" x2="46.5" y2="17.5"/><line x1="17.5" y1="46.5" x2="12.9" y2="51.1"/>' +
+            '</g>' +
+            '<circle cx="32" cy="32" r="14.5" fill="url(#' + u + '_s)" stroke="#fef08a" stroke-opacity="0.55" stroke-width="0.8"/>' +
+            '</svg>';
         }
+
         if (kind === 'moon') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<path d="M44 38.5A17 17 0 0 1 25.5 20a17 17 0 1 0 18.5 18.5z" fill="#fde047"/>' +
-            '<circle cx="46" cy="18" r="2" fill="#fef08a"/><circle cx="52" cy="26" r="1.4" fill="#fef08a"/>' +
+            '<defs>' +
+            '<linearGradient id="' + u + '_m" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#fde047"/><stop offset="100%" stop-color="#eab308"/>' +
+            '</linearGradient></defs>' +
+            '<circle cx="31" cy="34" r="22" fill="#fde047" fill-opacity="0.11"/>' +
+            '<path d="M44.5 39.5A17.5 17.5 0 0 1 25 20a17.5 17.5 0 1 0 19.5 19.5z" fill="url(#' + u + '_m)" stroke="#fef08a" stroke-opacity="0.5" stroke-width="0.8"/>' +
+            '<path d="M47 13l1.3 3.5L51.8 18l-3.5 1.3L47 22.8l-1.3-3.5L42.2 18l3.5-1.5z" fill="#fef08a"/>' +
+            '<path d="M54 26l0.8 2.2 2.2 0.8-2.2 0.8-0.8 2.2-0.8-2.2-2.2-0.8 2.2-0.8z" fill="#fde047" fill-opacity="0.85"/>' +
             '</svg>';
         }
+
         if (kind === 'cloud-sun') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<circle cx="23" cy="23" r="10" fill="#fbbf24"/>' +
+            '<defs>' +
+            '<radialGradient id="' + u + '_cs" cx="38%" cy="35%" r="65%">' +
+            '<stop offset="0%" stop-color="#fffbeb"/><stop offset="50%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/>' +
+            '</radialGradient>' +
+            '<linearGradient id="' + u + '_cc" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#ffffff"/><stop offset="58%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>' +
+            '</linearGradient></defs>' +
+            '<circle cx="22" cy="22" r="15" fill="#fbbf24" fill-opacity="0.18"/>' +
             '<g stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round">' +
-            '<line x1="23" y1="7" x2="23" y2="10"/><line x1="7" y1="23" x2="10" y2="23"/>' +
-            '<line x1="11.7" y1="11.7" x2="13.8" y2="13.8"/><line x1="34.3" y1="11.7" x2="32.2" y2="13.8"/>' +
+            '<line x1="22" y1="5.5" x2="22" y2="9.5"/><line x1="5.5" y1="22" x2="9.5" y2="22"/>' +
+            '<line x1="10.3" y1="10.3" x2="13.2" y2="13.2"/><line x1="33.7" y1="10.3" x2="30.8" y2="13.2"/>' +
+            '<line x1="10.3" y1="33.7" x2="13.2" y2="30.8"/>' +
             '</g>' +
-            '<path d="M20 48h26a10 10 0 0 0 1.2-19.9A14 14 0 0 0 20.4 25 9.5 9.5 0 0 0 20 48z" fill="#cbd5e1"/>' +
+            '<circle cx="22" cy="22" r="10.5" fill="url(#' + u + '_cs)"/>' +
+            '<ellipse cx="35" cy="52" rx="18" ry="3" fill="#020617" fill-opacity="0.28"/>' +
+            '<path d="M25 46h24a8.5 8.5 0 0 0 1-16.9A12 12 0 0 0 27 26a8 8 0 0 0-2 20z" fill="#94a3b8" fill-opacity="0.38"/>' +
+            '<path d="M19 50h28.5a10.2 10.2 0 0 0 1.2-20.3A14.4 14.4 0 0 0 20.6 26a9.8 9.8 0 0 0-1.6 24z" fill="url(#' + u + '_cc)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="0.9"/>' +
             '</svg>';
         }
+
         if (kind === 'cloud-moon') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<path d="M31 25A10 10 0 0 1 20 14a10 10 0 1 0 11 11z" fill="#fde047"/>' +
-            '<path d="M20 49h26a10 10 0 0 0 1.2-19.9A14 14 0 0 0 20.4 26 9.5 9.5 0 0 0 20 49z" fill="#94a3b8"/>' +
+            '<defs>' +
+            '<linearGradient id="' + u + '_cm" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="#fef9c3"/><stop offset="100%" stop-color="#eab308"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + u + '_cmc" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#f1f5f9"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>' +
+            '</linearGradient></defs>' +
+            '<path d="M48 27A11 11 0 0 1 36 15a11 11 0 1 0 12 12z" fill="url(#' + u + '_cm)"/>' +
+            '<path d="M53 11l0.9 2.3 2.3 0.9-2.3 0.9-0.9 2.3-0.9-2.3-2.3-0.9 2.3-0.9z" fill="#fef08a"/>' +
+            '<ellipse cx="33" cy="52" rx="18" ry="3" fill="#020617" fill-opacity="0.3"/>' +
+            '<path d="M17.5 50h28.5a10.2 10.2 0 0 0 1.2-20.3A14.4 14.4 0 0 0 19.1 26a9.8 9.8 0 0 0-1.6 24z" fill="url(#' + u + '_cmc)" stroke="#f8fafc" stroke-opacity="0.45" stroke-width="0.9"/>' +
             '</svg>';
         }
+
         if (kind === 'fog') {
           return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<path d="M18 36h28a9 9 0 0 0 1-17.9A13 13 0 0 0 21 15a8.5 8.5 0 0 0-3 21z" fill="#94a3b8"/>' +
-            '<g stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round">' +
-            '<line x1="14" y1="44" x2="50" y2="44"/><line x1="18" y1="51" x2="46" y2="51"/>' +
-            '</g></svg>';
-        }
-        if (kind === 'drizzle' || kind === 'rain') {
-          var dropColor = kind === 'rain' ? '#38bdf8' : '#7dd3fc';
-          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<path d="M18 40h28a9.5 9.5 0 0 0 1.1-18.9A13.5 13.5 0 0 0 20.5 18 9 9 0 0 0 18 40z" fill="#94a3b8"/>' +
-            '<g stroke="' + dropColor + '" stroke-width="3.2" stroke-linecap="round">' +
-            '<line x1="23" y1="46" x2="20" y2="55"/><line x1="33" y1="46" x2="30" y2="55"/><line x1="43" y1="46" x2="40" y2="55"/>' +
-            '</g></svg>';
-        }
-        if (kind === 'storm') {
-          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-            '<path d="M18 39h28a9.5 9.5 0 0 0 1.1-18.9A13.5 13.5 0 0 0 20.5 17 9 9 0 0 0 18 39z" fill="#64748b"/>' +
-            '<polygon points="33,38 25,50 32,50 29,60 41,46 34,46" fill="#facc15"/>' +
+            '<defs>' +
+            '<linearGradient id="' + u + '_fg" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#64748b"/>' +
+            '</linearGradient></defs>' +
+            '<path d="M18 37h28a9.2 9.2 0 0 0 1-18.3A13.2 13.2 0 0 0 20.5 15a8.8 8.8 0 0 0-2.5 22z" fill="url(#' + u + '_fg)" stroke="#f8fafc" stroke-opacity="0.4" stroke-width="0.8"/>' +
+            '<rect x="12" y="42" width="40" height="3.4" rx="1.7" fill="#e2e8f0" fill-opacity="0.85"/>' +
+            '<rect x="16" y="48.5" width="32" height="3.4" rx="1.7" fill="#cbd5e1" fill-opacity="0.65"/>' +
+            '<rect x="21" y="55" width="22" height="3.2" rx="1.6" fill="#94a3b8" fill-opacity="0.48"/>' +
             '</svg>';
         }
+
+        if (kind === 'drizzle' || kind === 'rain') {
+          var isHeavy = (kind === 'rain');
+          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs>' +
+            '<linearGradient id="' + u + '_rc" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#e2e8f0"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + u + '_rd" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#0284c7"/>' +
+            '</linearGradient></defs>' +
+            '<path d="M24 37h23a8 8 0 0 0 .9-15.9A11.5 11.5 0 0 0 26 18a7.8 7.8 0 0 0-2 19z" fill="#64748b" fill-opacity="0.45"/>' +
+            '<path d="M17 41h29a9.8 9.8 0 0 0 1.1-19.5A13.8 13.8 0 0 0 19.6 18 9.2 9.2 0 0 0 17 41z" fill="url(#' + u + '_rc)" stroke="#f1f5f9" stroke-opacity="0.45" stroke-width="0.9"/>' +
+            '<g stroke="url(#' + u + '_rd)" stroke-width="' + (isHeavy ? '3.4' : '2.8') + '" stroke-linecap="round">' +
+            '<line x1="22" y1="45.5" x2="' + (isHeavy ? '18.5' : '20') + '" y2="' + (isHeavy ? '57' : '53') + '"/>' +
+            '<line x1="32" y1="45.5" x2="' + (isHeavy ? '28.5' : '30') + '" y2="' + (isHeavy ? '59' : '55') + '"/>' +
+            '<line x1="42" y1="45.5" x2="' + (isHeavy ? '38.5' : '40') + '" y2="' + (isHeavy ? '57' : '53') + '"/>' +
+            (isHeavy ? '<line x1="27" y1="48" x2="24.5" y2="55.5" stroke-opacity="0.65"/><line x1="37" y1="48" x2="34.5" y2="55.5" stroke-opacity="0.65"/>' : '') +
+            '</g></svg>';
+        }
+
+        if (kind === 'storm') {
+          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs>' +
+            '<linearGradient id="' + u + '_sc" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#cbd5e1"/><stop offset="52%" stop-color="#64748b"/><stop offset="100%" stop-color="#1e293b"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + u + '_sb" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#facc15"/><stop offset="100%" stop-color="#ea580c"/>' +
+            '</linearGradient></defs>' +
+            '<path d="M17 40h29a9.8 9.8 0 0 0 1.1-19.5A13.8 13.8 0 0 0 19.6 17 9.2 9.2 0 0 0 17 40z" fill="url(#' + u + '_sc)" stroke="#cbd5e1" stroke-opacity="0.38" stroke-width="0.9"/>' +
+            '<g stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.8">' +
+            '<line x1="20" y1="45" x2="17.5" y2="54"/><line x1="44" y1="45" x2="41.5" y2="54"/>' +
+            '</g>' +
+            '<polygon points="34,37 24.5,50 31.5,50 28.5,61 41.5,46 34.5,46" fill="#f59e0b" fill-opacity="0.28"/>' +
+            '<polygon points="33.5,37.5 25.5,49.5 32,49.5 29.2,60 40.8,46.5 34.2,46.5" fill="url(#' + u + '_sb)"/>' +
+            '</svg>';
+        }
+
         return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M18 45h29a10.5 10.5 0 0 0 1.2-20.9A14.5 14.5 0 0 0 20.5 21 9.8 9.8 0 0 0 18 45z" fill="#cbd5e1"/>' +
+          '<defs>' +
+          '<linearGradient id="' + u + '_ov1" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + u + '_ov2" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#ffffff"/><stop offset="58%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>' +
+          '</linearGradient></defs>' +
+          '<ellipse cx="33" cy="51" rx="19" ry="3" fill="#020617" fill-opacity="0.28"/>' +
+          '<path d="M24 41h24a8.5 8.5 0 0 0 1-16.9A12.2 12.2 0 0 0 26.2 20a8.2 8.2 0 0 0-2.2 21z" fill="url(#' + u + '_ov1)" fill-opacity="0.72"/>' +
+          '<path d="M16.5 48h29.5a10.4 10.4 0 0 0 1.2-20.7A14.6 14.6 0 0 0 19.2 23a9.9 9.9 0 0 0-2.7 25z" fill="url(#' + u + '_ov2)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="0.9"/>' +
           '</svg>';
       }
 
@@ -1748,12 +1953,14 @@
         var quickBtn = document.getElementById('btn-night-quick');
         var quickLbl = document.getElementById('el-night-label');
 
+        var mEl = document.getElementById('modal-settings');
+        var isLocked = mEl && mEl.className.indexOf('open') !== -1;
         if (shouldDim) {
-          document.body.className = 'night-active';
+          document.body.className = isLocked ? 'night-active modal-locked' : 'night-active';
           if (dimmer) dimmer.style.opacity = String(state.dimOpacity);
           if (quickBtn) quickBtn.className = 'kiosk-btn night-on';
         } else {
-          document.body.className = '';
+          document.body.className = isLocked ? 'modal-locked' : '';
           if (dimmer) dimmer.style.opacity = '0';
           if (quickBtn) quickBtn.className = 'kiosk-btn';
         }
@@ -2797,23 +3004,88 @@
         if (inpLon) inpLon.value = state.lon.toFixed(4);
       }
 
-      function openModal() {
+      function switchModalTab(tabKey) {
+        state.modalTab = tabKey || 'loc';
+        var tabsBar = document.getElementById('el-modal-tabs');
+        var i, btns, k;
+        if (tabsBar) {
+          btns = tabsBar.getElementsByTagName('button');
+          for (i = 0; i < btns.length; i++) {
+            k = btns[i].getAttribute('data-mtab');
+            btns[i].className = (k === state.modalTab) ? 'mtab-btn active' : 'mtab-btn';
+          }
+        }
+        var panes = ['loc', 'display', 'custom'];
+        for (i = 0; i < panes.length; i++) {
+          var pEl = document.getElementById('mpane-' + panes[i]);
+          if (pEl) {
+            pEl.className = (panes[i] === state.modalTab) ? 'mtab-pane active' : 'mtab-pane';
+          }
+        }
+        var mBody = document.getElementById('el-modal-body');
+        if (mBody) mBody.scrollTop = 0;
+      }
+
+      /* Explicit pixel height calculation for iOS 12 Safari landscape & orientation changes */
+      function adjustModalViewportHeight() {
+        var winH = window.innerHeight || document.documentElement.clientHeight || 768;
+        var box = document.getElementById('el-modal-box');
+        var body = document.getElementById('el-modal-body');
+        var maxBoxH = Math.max(280, winH - 28);
+        var maxBodyH = Math.max(170, maxBoxH - 112);
+        if (box) box.style.maxHeight = maxBoxH + 'px';
+        if (body) body.style.maxHeight = maxBodyH + 'px';
+      }
+
+      function openModal(defaultTab) {
         syncModalSelections();
+        if (typeof defaultTab === 'string') {
+          switchModalTab(defaultTab);
+        } else {
+          switchModalTab(state.modalTab || 'loc');
+        }
         var m = document.getElementById('modal-settings');
         if (m) m.className = 'modal-backdrop open';
+        if (document.body.className.indexOf('modal-locked') === -1) {
+          document.body.className = (document.body.className ? document.body.className + ' ' : '') + 'modal-locked';
+        }
+        adjustModalViewportHeight();
       }
 
       function closeModal() {
         var m = document.getElementById('modal-settings');
         if (m) m.className = 'modal-backdrop';
+        document.body.className = document.body.className.replace(/\s*modal-locked/g, '');
       }
 
       function bindControls() {
         var btnDist = document.getElementById('btn-district');
-        if (btnDist) btnDist.addEventListener('click', openModal);
+        if (btnDist) {
+          btnDist.addEventListener('click', function () {
+            openModal('loc');
+          });
+        }
 
         var btnSet = document.getElementById('btn-settings');
-        if (btnSet) btnSet.addEventListener('click', openModal);
+        if (btnSet) {
+          btnSet.addEventListener('click', function () {
+            openModal('display');
+          });
+        }
+
+        var mTabsBar = document.getElementById('el-modal-tabs');
+        if (mTabsBar) {
+          mTabsBar.addEventListener('click', function (ev) {
+            var btn = findAttrTarget(ev.target || ev.srcElement, 'data-mtab', mTabsBar);
+            if (!btn) return;
+            switchModalTab(btn.getAttribute('data-mtab'));
+          });
+        }
+
+        window.addEventListener('resize', adjustModalViewportHeight);
+        window.addEventListener('orientationchange', function () {
+          setTimeout(adjustModalViewportHeight, 120);
+        });
 
         var btnClose = document.getElementById('btn-close-modal');
         if (btnClose) btnClose.addEventListener('click', closeModal);
