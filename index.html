@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="台中天氣看板">
+  <meta name="format-detection" content="telephone=no">
+  <title>臺中即時天氣與空氣品質看板 — iPad Air 常駐版</title>
+  <style>
+    * {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #070b12;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.night-active {
+      background-color: #030508;
+      color: #cbd5e1;
+    }
+
+    /* Night low-brightness overlay (pointer-events none so touch always works) */
+    #night-dimmer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: #000000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 900;
+      -webkit-transition: opacity 0.45s ease;
+      transition: opacity 0.45s ease;
+    }
+
+    /* Subtle anti-burn-in pixel shift wrapper */
+    #kiosk-shell {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 20px 22px 16px 22px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-transition: -webkit-transform 0.6s ease;
+      transition: transform 0.6s ease;
+    }
+
+    /* Top Header Bar */
+    .top-bar {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 14px;
+    }
+    .clock-group {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: baseline;
+      -webkit-align-items: baseline;
+      align-items: baseline;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+    .clock-time {
+      font-size: 54px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      margin-right: 14px;
+    }
+    body.night-active .clock-time {
+      color: #fde68a;
+    }
+    .clock-sec {
+      font-size: 24px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-left: 3px;
+    }
+    .date-stack {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+    }
+    .date-main {
+      font-size: 18px;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.25;
+    }
+    .status-line {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 2px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      margin-right: 6px;
+    }
+    .status-dot.warn {
+      background-color: #f59e0b;
+    }
+    .status-dot.loading {
+      background-color: #38bdf8;
+    }
+
+    .action-bar {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .kiosk-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #131c2e;
+      color: #e2e8f0;
+      border: 1px solid #2a3952;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 8px;
+      margin-bottom: 4px;
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      line-height: 1.1;
+    }
+    .kiosk-btn:active {
+      background-color: #1e2d47;
+    }
+    .kiosk-btn.loc-btn {
+      background-color: #172554;
+      border-color: #3b82f6;
+      color: #dbeafe;
+      margin-left: 0;
+    }
+    .kiosk-btn.night-on {
+      background-color: #291d09;
+      border-color: #d97706;
+      color: #fcd34d;
+    }
+    .btn-ico {
+      width: 16px;
+      height: 16px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Main Two-Column Hero Grid (Margins instead of flex gap for iOS 12) */
+    .hero-grid {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin-left: -8px;
+      margin-right: -8px;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1 1 auto;
+      flex: 1 1 auto;
+    }
+    .hero-col {
+      width: 50%;
+      padding-left: 8px;
+      padding-right: 8px;
+      margin-bottom: 14px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+    }
+    .panel-card {
+      width: 100%;
+      background-color: #0f172a;
+      border: 2px solid #1e293b;
+      border-radius: 22px;
+      padding: 20px 22px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    body.night-active .panel-card {
+      background-color: #090d16;
+    }
+
+    .card-head {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .card-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+    }
+    .pill-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      background-color: #1e293b;
+      color: #e2e8f0;
+    }
+
+    /* Left Card: Weather & Temperature */
+    .weather-main-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin: 6px 0 12px 0;
+    }
+    .temp-big-wrap {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: flex-start;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+    }
+    .temp-giant {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -3px;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    body.night-active .temp-giant {
+      color: #f8fafc;
+    }
+    .temp-unit {
+      font-size: 30px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-left: 4px;
+      margin-top: 6px;
+    }
+    .weather-visual {
+      text-align: right;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-align: end;
+      -webkit-align-items: flex-end;
+      align-items: flex-end;
+    }
+    .weather-svg-lg {
+      width: 78px;
+      height: 78px;
+    }
+    .weather-desc {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-top: 4px;
+    }
+    .weather-hilo {
+      font-size: 15px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* 2x2 Sub-metric Mini Tiles */
+    .sub-grid {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin-left: -5px;
+      margin-right: -5px;
+    }
+    .sub-cell {
+      width: 50%;
+      padding: 5px;
+    }
+    .sub-box {
+      background-color: #152038;
+      border: 1px solid #233252;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+    body.night-active .sub-box {
+      background-color: #0e1526;
+      border-color: #1c2740;
+    }
+    .sub-name {
+      font-size: 14px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .sub-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+    .sub-unit {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-left: 2px;
+    }
+
+    /* Right Card: Air Quality AQI & PM2.5 */
+    .aqi-card-good { border-color: #16a34a; }
+    .aqi-card-mod { border-color: #ca8a04; }
+    .aqi-card-sens { border-color: #ea580c; }
+    .aqi-card-bad { border-color: #dc2626; }
+    .aqi-card-verybad { border-color: #9333ea; }
+    .aqi-card-haz { border-color: #be123c; }
+
+    .aqi-main-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin: 4px 0 10px 0;
+    }
+    .aqi-giant {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .aqi-summary-box {
+      text-align: right;
+      max-width: 58%;
+    }
+    .aqi-level-badge {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 12px;
+      font-size: 21px;
+      font-weight: 800;
+      color: #05080f;
+      margin-bottom: 6px;
+    }
+    .aqi-advice {
+      font-size: 14px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    /* AQI Color Spectrum Bar */
+    .aqi-meter-wrap {
+      margin: 4px 0 12px 0;
+    }
+    .aqi-track {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      overflow: visible;
+      background: -webkit-linear-gradient(left, #22c55e 0%, #22c55e 17%, #eab308 17%, #eab308 33%, #f97316 33%, #f97316 50%, #ef4444 50%, #ef4444 67%, #a855f7 67%, #a855f7 85%, #be123c 85%, #be123c 100%);
+      background: linear-gradient(to right, #22c55e 0%, #22c55e 17%, #eab308 17%, #eab308 33%, #f97316 33%, #f97316 50%, #ef4444 50%, #ef4444 67%, #a855f7 67%, #a855f7 85%, #be123c 85%, #be123c 100%);
+    }
+    .aqi-pointer {
+      position: absolute;
+      top: -5px;
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 4px solid #0f172a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      -webkit-transition: left 0.5s ease;
+      transition: left 0.5s ease;
+    }
+    .aqi-scale-labels {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    /* Bottom Forecast Strip */
+    .forecast-panel {
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 14px 18px 16px 18px;
+    }
+    body.night-active .forecast-panel {
+      background-color: #090d16;
+    }
+    .forecast-header {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tab-group {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      background-color: #080d18;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 3px;
+    }
+    .tab-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .out-tip {
+      font-size: 14px;
+      font-weight: 600;
+      color: #93c5fd;
+    }
+    body.night-active .out-tip {
+      color: #fcd34d;
+    }
+
+    .slots-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin-left: -5px;
+      margin-right: -5px;
+    }
+    .slot-item-8 {
+      width: 12.5%;
+      padding: 4px 5px;
+    }
+    .slot-item-5 {
+      width: 20%;
+      padding: 4px 6px;
+    }
+    .slot-card {
+      background-color: #141e33;
+      border: 1px solid #22304d;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    body.night-active .slot-card {
+      background-color: #0d1424;
+      border-color: #192338;
+    }
+    .slot-card.now-slot {
+      border-color: #38bdf8;
+      background-color: #152542;
+    }
+    .slot-time {
+      font-size: 14px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .slot-icon {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 5px auto;
+      display: block;
+    }
+    .slot-temp {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .slot-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7dd3fc;
+      margin-top: 4px;
+    }
+    .slot-aqi-tag {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #070b12;
+    }
+
+    /* Daily range bar */
+    .day-cond {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .day-range {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .day-low {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    /* Modal (Settings & District Switcher) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: rgba(2, 6, 15, 0.82);
+      z-index: 800;
+      padding: 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-backdrop.open {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 22px;
+      padding: 22px 24px;
+      color: #f1f5f9;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+    .modal-top {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .close-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sec-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin: 14px 0 8px 0;
+    }
+    .pill-grid {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin-left: -4px;
+      margin-right: -4px;
+    }
+    .opt-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #162036;
+      color: #cbd5e1;
+      border: 1px solid #2b3b5c;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 4px;
+      cursor: pointer;
+    }
+    .opt-btn.selected {
+      background-color: #1d4ed8;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    .coord-form {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .coord-input {
+      background-color: #090e1a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: #f8fafc;
+      font-size: 14px;
+      padding: 9px 11px;
+      width: 135px;
+      margin-right: 8px;
+      margin-bottom: 6px;
+    }
+    .guide-box {
+      background-color: #0a101d;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    /* Toast Banner */
+    #toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      transform: translateX(-50%);
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 850;
+      opacity: 0;
+      pointer-events: none;
+      -webkit-transition: opacity 0.25s ease;
+      transition: opacity 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+    #toast-msg.visible {
+      opacity: 1;
+    }
+
+    .footer-attr {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #475569;
+      margin-top: 8px;
+      padding: 0 4px;
+    }
+
+    /* Responsive Breakpoints (Mobile / Narrow Side Panel vs iPad Landscape) */
+    @media (max-width: 820px) {
+      .hero-col {
+        width: 100%;
+      }
+      .clock-time {
+        font-size: 42px;
+      }
+      .temp-giant, .aqi-giant {
+        font-size: 68px;
+      }
+      .slot-item-8 {
+        width: 25%;
+      }
+      .slot-item-5 {
+        width: 33.3333%;
+      }
+    }
+    @media (max-width: 520px) {
+      #kiosk-shell {
+        padding: 12px;
+      }
+      .clock-time {
+        font-size: 36px;
+      }
+      .temp-giant, .aqi-giant {
+        font-size: 56px;
+      }
+      .slot-item-8 {
+        width: 50%;
+      }
+      .slot-item-5 {
+        width: 50%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="night-dimmer"></div>
+
+  <div id="kiosk-shell">
+    <!-- Top Clock & Controls Bar -->
+    <header class="top-bar">
+      <div class="clock-group">
+        <div class="clock-time"><span id="el-hm">--:--</span><span class="clock-sec" id="el-sec">--</span></div>
+        <div class="date-stack">
+          <div class="date-main" id="el-date">---- 年 -- 月 -- 日 星期-</div>
+          <div class="status-line">
+            <span class="status-dot loading" id="el-status-dot"></span>
+            <span id="el-status-text">正在連線更新臺中即時氣象與空品...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="kiosk-btn loc-btn" id="btn-district">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span id="el-loc-name">臺中市區</span>
+        </button>
+        <button type="button" class="kiosk-btn" id="btn-night-quick">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+          <span id="el-night-label">夜間自動</span>
+        </button>
+        <button type="button" class="kiosk-btn" id="btn-refresh">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>
+          <span>更新</span>
+        </button>
+        <button type="button" class="kiosk-btn" id="btn-settings">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>設定</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Hero Cards -->
+    <main class="hero-grid">
+      <!-- Left: Current Weather & Temperature -->
+      <div class="hero-col">
+        <section class="panel-card" id="card-weather">
+          <div class="card-head">
+            <span class="card-label">即時天氣與溫度</span>
+            <span class="pill-tag" id="el-uv-badge">紫外線 UV --</span>
+          </div>
+
+          <div class="weather-main-row">
+            <div class="temp-big-wrap">
+              <span class="temp-giant" id="el-temp-now">18.0</span>
+              <span class="temp-unit" id="el-temp-unit">°C</span>
+            </div>
+            <div class="weather-visual">
+              <div class="weather-svg-lg" id="el-weather-icon"></div>
+              <div class="weather-desc" id="el-weather-desc">晴時多雲</div>
+              <div class="weather-hilo" id="el-weather-hilo">最高 21° / 最低 16°</div>
+            </div>
+          </div>
+
+          <div class="sub-grid">
+            <div class="sub-cell">
+              <div class="sub-box">
+                <span class="sub-name">體感溫度</span>
+                <span><span class="sub-val" id="el-feels">17.8</span><span class="sub-unit" id="el-feels-unit">°C</span></span>
+              </div>
+            </div>
+            <div class="sub-cell">
+              <div class="sub-box">
+                <span class="sub-name">相對濕度</span>
+                <span><span class="sub-val" id="el-humidity">76</span><span class="sub-unit">%</span></span>
+              </div>
+            </div>
+            <div class="sub-cell">
+              <div class="sub-box">
+                <span class="sub-name">降雨機率</span>
+                <span><span class="sub-val" id="el-rain-prob">10</span><span class="sub-unit">%</span></span>
+              </div>
+            </div>
+            <div class="sub-cell">
+              <div class="sub-box">
+                <span class="sub-name">目前風速</span>
+                <span><span class="sub-val" id="el-wind">14.1</span><span class="sub-unit">km/h</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Air Quality AQI & PM2.5 -->
+      <div class="hero-col">
+        <section class="panel-card aqi-card-good" id="card-aqi">
+          <div class="card-head">
+            <span class="card-label">空氣品質指標 (US AQI)</span>
+            <span class="pill-tag" id="el-main-pollutant">主要指標 PM2.5</span>
+          </div>
+
+          <div class="aqi-main-row">
+            <div class="aqi-giant" id="el-aqi-num" style="color: #4ade80;">42</div>
+            <div class="aqi-summary-box">
+              <div class="aqi-level-badge" id="el-aqi-badge" style="background-color: #22c55e;">良好</div>
+              <div class="aqi-advice" id="el-aqi-advice">空氣清新，適合戶外活動與開窗自然通風</div>
+            </div>
+          </div>
+
+          <div class="aqi-meter-wrap">
+            <div class="aqi-track">
+              <div class="aqi-pointer" id="el-aqi-pointer" style="left: 14%;"></div>
+            </div>
+            <div class="aqi-scale-labels">
+              <span>0 良好</span>
+              <span>50 普通</span>
+              <span>100 敏感</span>
+              <span>150 不健康</span>
+              <span>200+ 警示</span>
+            </div>
+          </div>
+
+          <div class="sub-grid">
+            <div class="sub-cell">
+              <div class="sub-box">
+                <span class="sub-name">PM2.5 細懸浮</span>
+                <span><span class="sub-val" id="el-pm25">10.2</span><span class="sub-unit">μg/m³</span></span>
+              </div>
+            </div>
+            <div class="sub-cell">
+              <div class="sub-box">
+                <span class="sub-name">PM10 懸浮微粒</span>
+                <span><span class="sub-val" id="el-pm10">18.5</span><span class="sub-unit">μg/m³</span></span>
+              </div>
+            </div>
+            <div class="sub-cell">
+              <div class="sub-box">
+                <span class="sub-name">臭氧 O₃</span>
+                <span><span class="sub-val" id="el-o3">58</span><span class="sub-unit">μg/m³</span></span>
+              </div>
+            </div>
+            <div class="sub-cell">
+              <div class="sub-box">
+                <span class="sub-name">二氧化氮 NO₂</span>
+                <span><span class="sub-val" id="el-no2">14</span><span class="sub-unit">μg/m³</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Forecast Section -->
+    <section class="forecast-panel">
+      <div class="forecast-header">
+        <div class="tab-group">
+          <button type="button" class="tab-btn active" id="tab-hourly">未來 24 小時趨勢</button>
+          <button type="button" class="tab-btn" id="tab-daily">未來 5 日預報</button>
+        </div>
+        <div class="out-tip" id="el-outing-tip">出門建議：氣溫舒適、空氣良好，早晚留意溫差</div>
+      </div>
+
+      <div class="slots-row" id="el-hourly-row"></div>
+      <div class="slots-row" id="el-daily-row" style="display: none;"></div>
+    </section>
+
+    <footer class="footer-attr">
+      <span>專為初代 iPad Air (iOS 12 Safari / 1GB RAM) 最佳化・每 30 分鐘自動更新</span>
+      <span>資料來源：Open-Meteo Weather &amp; CAMS Air Quality API (CC BY 4.0)</span>
+    </footer>
+  </div>
+
+  <!-- Settings & District Switcher Modal -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h2 class="modal-title">看板設定與臺中行政區切換</h2>
+        <button type="button" class="close-btn" id="btn-close-modal">完成關閉</button>
+      </div>
+
+      <div class="sec-title">1. 選擇臺中市觀測區域（點擊立即更新）</div>
+      <div class="pill-grid" id="el-district-pills"></div>
+
+      <div class="sec-title">或輸入自訂經緯度座標（WGS84）</div>
+      <div class="coord-form">
+        <input type="text" class="coord-input" id="inp-custom-name" placeholder="名稱 (例：自家)">
+        <input type="number" step="0.0001" class="coord-input" id="inp-custom-lat" placeholder="緯度 24.1475">
+        <input type="number" step="0.0001" class="coord-input" id="inp-custom-lon" placeholder="經度 120.6759">
+        <button type="button" class="opt-btn selected" id="btn-apply-custom">套用自訂座標</button>
+      </div>
+
+      <div class="sec-title">2. 夜間低亮度護眼模式（預設 23:00 至 06:30 自動調暗）</div>
+      <div class="pill-grid" id="el-nightmode-pills">
+        <button type="button" class="opt-btn" data-night="auto">自動夜間 (23:00–06:30)</button>
+        <button type="button" class="opt-btn" data-night="on">常駐夜間微光（立即測試）</button>
+        <button type="button" class="opt-btn" data-night="off">常駐日間高對比</button>
+      </div>
+
+      <div class="sec-title">夜間微光遮罩減光強度</div>
+      <div class="pill-grid" id="el-dimlevel-pills">
+        <button type="button" class="opt-btn" data-dim="0.35">輕度減光 (35%)</button>
+        <button type="button" class="opt-btn" data-dim="0.55">標準減光 (55%)</button>
+        <button type="button" class="opt-btn" data-dim="0.72">床頭深暗 (72%)</button>
+      </div>
+
+      <div class="sec-title">3. 溫度顯示單位</div>
+      <div class="pill-grid" id="el-unit-pills">
+        <button type="button" class="opt-btn" data-unit="C">攝氏 (°C)</button>
+        <button type="button" class="opt-btn" data-unit="F">華氏 (°F)</button>
+      </div>
+
+      <div class="guide-box">
+        <strong>初代 iPad Air (iOS 12) 全螢幕常駐 3 步驟：</strong><br>
+        1. 用 Safari 開啟本頁網址，點網址列旁「分享 → 加入主畫面」，從桌面新圖示開啟即隱藏網址列。<br>
+        2. 前往「設定 → 螢幕顯示與亮度 → 自動鎖定」改為「永不」，並可連按三下 Home 鍵啟動「引導使用模式」。<br>
+        3. 若 24 小時插電立於桌面，建議接上定時插座每日僅補電 2 至 3 小時，保護老電池不膨脹。
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-msg">已更新設定</div>
+
+  <script>
+    (function () {
+      /* =========================================================
+         Pure ES5 Controller for iOS 12.5.8 WebKit 605 & 1 GB RAM
+         ========================================================= */
+
+      var DISTRICTS = [
+        { id: 'central', name: '臺中市區', lat: 24.1475, lon: 120.6759 },
+        { id: 'xitun',   name: '臺中・西屯區', lat: 24.1687, lon: 120.6569 },
+        { id: 'nantun',  name: '臺中・南屯區', lat: 24.1377, lon: 120.6424 },
+        { id: 'beitun',  name: '臺中・北屯區', lat: 24.1840, lon: 120.7362 },
+        { id: 'dali',    name: '臺中・大里區', lat: 24.1003, lon: 120.6852 },
+        { id: 'fengyuan',name: '臺中・豐原區', lat: 24.2559, lon: 120.7130 }
+      ];
+
+      var WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
+
+      var state = {
+        locId: 'central',
+        locName: '臺中市區',
+        lat: 24.1475,
+        lon: 120.6759,
+        unit: 'C',
+        nightMode: 'auto', /* 'auto' | 'on' | 'off' */
+        dimOpacity: 0.55,
+        activeTab: 'hourly',
+        isFetching: false,
+        lastSyncText: '',
+        pixelShiftStep: 0,
+        weather: {
+          tempC: 18.0,
+          feelsC: 17.8,
+          humidity: 76,
+          rainProb: 10,
+          windKmh: 14.1,
+          uvMax: 5.0,
+          code: 1,
+          isDay: 1,
+          highC: 20.9,
+          lowC: 15.7,
+          hourly: [],
+          daily: []
+        },
+        air: {
+          aqi: 42,
+          pm25: 10.2,
+          pm10: 18.5,
+          o3: 58,
+          no2: 14,
+          hourlyAqi: {}
+        }
+      };
+
+      var clockTimer = null;
+      var pollTimer = null;
+      var toastTimer = null;
+      var lastHmStr = '';
+      var lastSecStr = '';
+      var lastDateStr = '';
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch (e) {}
+      }
+
+      function loadSavedPrefs() {
+        var saved = safeGetStorage('tc_ipad_weather_v1');
+        if (!saved) {
+          seedFallbackForecast();
+          return;
+        }
+        try {
+          var obj = JSON.parse(saved);
+          if (obj && typeof obj === 'object') {
+            if (obj.locId) state.locId = String(obj.locId);
+            if (obj.locName) state.locName = String(obj.locName);
+            if (typeof obj.lat === 'number' && !isNaN(obj.lat)) state.lat = obj.lat;
+            if (typeof obj.lon === 'number' && !isNaN(obj.lon)) state.lon = obj.lon;
+            if (obj.unit === 'F' || obj.unit === 'C') state.unit = obj.unit;
+            if (obj.nightMode === 'auto' || obj.nightMode === 'on' || obj.nightMode === 'off') {
+              state.nightMode = obj.nightMode;
+            }
+            if (typeof obj.dimOpacity === 'number' && obj.dimOpacity >= 0.2 && obj.dimOpacity <= 0.85) {
+              state.dimOpacity = obj.dimOpacity;
+            }
+          }
+        } catch (e) {}
+        seedFallbackForecast();
+      }
+
+      function savePrefs() {
+        var payload = JSON.stringify({
+          locId: state.locId,
+          locName: state.locName,
+          lat: state.lat,
+          lon: state.lon,
+          unit: state.unit,
+          nightMode: state.nightMode,
+          dimOpacity: state.dimOpacity
+        });
+        safeSetStorage('tc_ipad_weather_v1', payload);
+      }
+
+      function getTaiwanDate() {
+        var now = getTaiwanDate();
+        var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        return new Date(utcMs + 8 * 3600000);
+      }
+
+      /* Grounded Taichung December climate baseline before XHR resolves */
+      function seedFallbackForecast() {
+        var now = getTaiwanDate();
+        var baseHour = now.getHours();
+        var hList = [];
+        var i;
+        var sampleOffsets = [0, -0.4, -1.1, -1.8, -1.5, -0.3, 1.2, 1.9];
+        for (i = 0; i < 8; i++) {
+          var hr = (baseHour + i * 3) % 24;
+          var label = i === 0 ? '現在' : (pad2(hr) + ':00');
+          var isDaySlot = (hr >= 6 && hr < 18) ? 1 : 0;
+          hList.push({
+            label: label,
+            tempC: 18.0 + sampleOffsets[i],
+            rainProb: 10,
+            code: 1,
+            isDay: isDaySlot,
+            aqi: 42
+          });
+        }
+        state.weather.hourly = hList;
+
+        var dList = [];
+        for (i = 0; i < 5; i++) {
+          var dt = new Date(now.getTime() + i * 86400000);
+          var dLabel = i === 0 ? '今日' : ('週' + WEEKDAYS[dt.getDay()] + ' ' + (dt.getMonth() + 1) + '/' + dt.getDate());
+          dList.push({
+            label: dLabel,
+            code: i === 3 ? 2 : 1,
+            maxC: 20.9,
+            minC: 15.7,
+            rainProb: 10
+          });
+        }
+        state.weather.daily = dList;
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      /* Safe ISO parser for iOS 12 WebKit (avoids new Date("YYYY-MM-DDTHH:MM") NaN bug) */
+      function parseIsoParts(isoStr) {
+        if (!isoStr || typeof isoStr !== 'string') return null;
+        var m = isoStr.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/);
+        if (!m) return null;
+        var yr = parseInt(m[1], 10);
+        var mo = parseInt(m[2], 10);
+        var dy = parseInt(m[3], 10);
+        var hr = m[4] ? parseInt(m[4], 10) : 0;
+        var mn = m[5] ? parseInt(m[5], 10) : 0;
+        return {
+          year: yr,
+          month: mo,
+          day: dy,
+          hour: hr,
+          minute: mn,
+          dateObj: new Date(yr, mo - 1, dy, hr, mn, 0)
+        };
+      }
+
+      function formatTempVal(celsius, decimals) {
+        if (typeof celsius !== 'number' || isNaN(celsius)) return '--';
+        var val = state.unit === 'F' ? (celsius * 9 / 5 + 32) : celsius;
+        var dec = typeof decimals === 'number' ? decimals : 1;
+        return dec === 0 ? String(Math.round(val)) : val.toFixed(dec);
+      }
+
+      function getWmoInfo(code, isDay) {
+        var c = typeof code === 'number' ? code : 1;
+        var night = isDay === 0;
+        if (c === 0) return { text: night ? '晴朗無雲' : '晴朗', kind: night ? 'moon' : 'sun' };
+        if (c === 1) return { text: night ? '大致晴朗' : '晴時少雲', kind: night ? 'cloud-moon' : 'cloud-sun' };
+        if (c === 2) return { text: '晴時多雲', kind: night ? 'cloud-moon' : 'cloud-sun' };
+        if (c === 3) return { text: '陰天多雲', kind: 'cloud' };
+        if (c === 45 || c === 48) return { text: '有霧能見度低', kind: 'fog' };
+        if (c >= 51 && c <= 57) return { text: '綿綿細雨', kind: 'drizzle' };
+        if (c >= 61 && c <= 67) return { text: c >= 65 ? '明顯降雨' : '短暫降雨', kind: 'rain' };
+        if (c >= 71 && c <= 77) return { text: '降雪或冰霰', kind: 'cloud' };
+        if (c >= 80 && c <= 82) return { text: c === 82 ? '強陣雨' : '局部陣雨', kind: 'rain' };
+        if (c >= 95) return { text: '雷陣雨警示', kind: 'storm' };
+        return { text: '多雲', kind: 'cloud' };
+      }
+
+      function renderWeatherSvg(kind) {
+        if (kind === 'sun') {
+          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+            '<circle cx="32" cy="32" r="14" fill="#fbbf24"/>' +
+            '<g stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round">' +
+            '<line x1="32" y1="6" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="58"/>' +
+            '<line x1="6" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="58" y2="32"/>' +
+            '<line x1="13.6" y1="13.6" x2="17.8" y2="17.8"/><line x1="46.2" y1="46.2" x2="50.4" y2="50.4"/>' +
+            '<line x1="50.4" y1="13.6" x2="46.2" y2="17.8"/><line x1="17.8" y1="46.2" x2="13.6" y2="50.4"/>' +
+            '</g></svg>';
+        }
+        if (kind === 'moon') {
+          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+            '<path d="M44 38.5A17 17 0 0 1 25.5 20a17 17 0 1 0 18.5 18.5z" fill="#fde047"/>' +
+            '<circle cx="46" cy="18" r="2" fill="#fef08a"/><circle cx="52" cy="26" r="1.4" fill="#fef08a"/>' +
+            '</svg>';
+        }
+        if (kind === 'cloud-sun') {
+          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+            '<circle cx="23" cy="23" r="10" fill="#fbbf24"/>' +
+            '<g stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round">' +
+            '<line x1="23" y1="7" x2="23" y2="10"/><line x1="7" y1="23" x2="10" y2="23"/>' +
+            '<line x1="11.7" y1="11.7" x2="13.8" y2="13.8"/><line x1="34.3" y1="11.7" x2="32.2" y2="13.8"/>' +
+            '</g>' +
+            '<path d="M20 48h26a10 10 0 0 0 1.2-19.9A14 14 0 0 0 20.4 25 9.5 9.5 0 0 0 20 48z" fill="#cbd5e1"/>' +
+            '</svg>';
+        }
+        if (kind === 'cloud-moon') {
+          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+            '<path d="M31 25A10 10 0 0 1 20 14a10 10 0 1 0 11 11z" fill="#fde047"/>' +
+            '<path d="M20 49h26a10 10 0 0 0 1.2-19.9A14 14 0 0 0 20.4 26 9.5 9.5 0 0 0 20 49z" fill="#94a3b8"/>' +
+            '</svg>';
+        }
+        if (kind === 'fog') {
+          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+            '<path d="M18 36h28a9 9 0 0 0 1-17.9A13 13 0 0 0 21 15a8.5 8.5 0 0 0-3 21z" fill="#94a3b8"/>' +
+            '<g stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round">' +
+            '<line x1="14" y1="44" x2="50" y2="44"/><line x1="18" y1="51" x2="46" y2="51"/>' +
+            '</g></svg>';
+        }
+        if (kind === 'drizzle' || kind === 'rain') {
+          var dropColor = kind === 'rain' ? '#38bdf8' : '#7dd3fc';
+          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+            '<path d="M18 40h28a9.5 9.5 0 0 0 1.1-18.9A13.5 13.5 0 0 0 20.5 18 9 9 0 0 0 18 40z" fill="#94a3b8"/>' +
+            '<g stroke="' + dropColor + '" stroke-width="3.2" stroke-linecap="round">' +
+            '<line x1="23" y1="46" x2="20" y2="55"/><line x1="33" y1="46" x2="30" y2="55"/><line x1="43" y1="46" x2="40" y2="55"/>' +
+            '</g></svg>';
+        }
+        if (kind === 'storm') {
+          return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+            '<path d="M18 39h28a9.5 9.5 0 0 0 1.1-18.9A13.5 13.5 0 0 0 20.5 17 9 9 0 0 0 18 39z" fill="#64748b"/>' +
+            '<polygon points="33,38 25,50 32,50 29,60 41,46 34,46" fill="#facc15"/>' +
+            '</svg>';
+        }
+        return '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M18 45h29a10.5 10.5 0 0 0 1.2-20.9A14.5 14.5 0 0 0 20.5 21 9.8 9.8 0 0 0 18 45z" fill="#cbd5e1"/>' +
+          '</svg>';
+      }
+
+      function getAqiTheme(aqiVal) {
+        var v = typeof aqiVal === 'number' && !isNaN(aqiVal) ? Math.round(aqiVal) : 0;
+        if (v <= 50) {
+          return {
+            label: '良好',
+            color: '#22c55e',
+            textColor: '#4ade80',
+            cardClass: 'panel-card aqi-card-good',
+            advice: '空氣清新，適合戶外活動與開窗自然通風'
+          };
+        }
+        if (v <= 100) {
+          return {
+            label: '普通',
+            color: '#eab308',
+            textColor: '#facc15',
+            cardClass: 'panel-card aqi-card-mod',
+            advice: '一般民眾可正常活動，極敏感族群留意微粒變化'
+          };
+        }
+        if (v <= 150) {
+          return {
+            label: '敏感族群注意',
+            color: '#f97316',
+            textColor: '#fb923c',
+            cardClass: 'panel-card aqi-card-sens',
+            advice: '呼吸道敏感族群建議減少戶外劇烈運動並配戴口罩'
+          };
+        }
+        if (v <= 200) {
+          return {
+            label: '對所有族群不健康',
+            color: '#ef4444',
+            textColor: '#f87171',
+            cardClass: 'panel-card aqi-card-bad',
+            advice: '建議關閉門窗開啟空氣清淨機，外出請配戴口罩'
+          };
+        }
+        if (v <= 300) {
+          return {
+            label: '非常不健康',
+            color: '#a855f7',
+            textColor: '#c084fc',
+            cardClass: 'panel-card aqi-card-verybad',
+            advice: '應避免戶外活動，室內請緊閉門窗並維持空氣清淨'
+          };
+        }
+        return {
+          label: '危害等級',
+          color: '#be123c',
+          textColor: '#fb7185',
+          cardClass: 'panel-card aqi-card-haz',
+          advice: '空氣嚴重污染，請緊閉門窗並避免一切外出活動'
+        };
+      }
+
+      function isAutoNightHour(dateObj) {
+        var mins = dateObj.getHours() * 60 + dateObj.getMinutes();
+        /* 23:00 (1380) to 06:30 (390) */
+        return (mins >= 1380 || mins < 390);
+      }
+
+      function applyNightState(nowDate) {
+        var d = nowDate || getTaiwanDate();
+        var shouldDim = false;
+        var btnText = '夜間自動';
+        if (state.nightMode === 'on') {
+          shouldDim = true;
+          btnText = '微光開啟';
+        } else if (state.nightMode === 'off') {
+          shouldDim = false;
+          btnText = '常駐明亮';
+        } else {
+          shouldDim = isAutoNightHour(d);
+          btnText = shouldDim ? '夜間自動(暗)' : '夜間自動';
+        }
+
+        var dimmer = document.getElementById('night-dimmer');
+        var quickBtn = document.getElementById('btn-night-quick');
+        var quickLbl = document.getElementById('el-night-label');
+
+        if (shouldDim) {
+          document.body.className = 'night-active';
+          if (dimmer) dimmer.style.opacity = String(state.dimOpacity);
+          if (quickBtn) quickBtn.className = 'kiosk-btn night-on';
+        } else {
+          document.body.className = '';
+          if (dimmer) dimmer.style.opacity = '0';
+          if (quickBtn) quickBtn.className = 'kiosk-btn';
+        }
+        if (quickLbl && quickLbl.textContent !== btnText) {
+          quickLbl.textContent = btnText;
+        }
+      }
+
+      function tickClock() {
+        var now = getTaiwanDate();
+        var hm = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+        var sec = pad2(now.getSeconds());
+        var dateStr = now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 星期' + WEEKDAYS[now.getDay()];
+
+        if (hm !== lastHmStr) {
+          lastHmStr = hm;
+          var elHm = document.getElementById('el-hm');
+          if (elHm) elHm.textContent = hm;
+          applyNightState(now);
+        }
+        if (sec !== lastSecStr) {
+          lastSecStr = sec;
+          var elSec = document.getElementById('el-sec');
+          if (elSec) elSec.textContent = sec;
+        }
+        if (dateStr !== lastDateStr) {
+          lastDateStr = dateStr;
+          var elDate = document.getElementById('el-date');
+          if (elDate) elDate.textContent = dateStr;
+        }
+      }
+
+      function buildOutingTip() {
+        var tips = [];
+        var rain = state.weather.rainProb;
+        var tC = state.weather.tempC;
+        var aqi = state.air.aqi;
+
+        if (rain >= 50) {
+          tips.push('降雨機率偏高（' + Math.round(rain) + '%），出門請攜帶雨具');
+        } else if (rain >= 30) {
+          tips.push('有局部短暫雨可能，建議備妥摺疊傘');
+        }
+
+        if (tC <= 15) {
+          tips.push('氣溫偏涼（' + formatTempVal(tC, 1) + '°' + state.unit + '），請加強保暖外套');
+        } else if (tC >= 31) {
+          tips.push('氣溫偏高，外出注意防曬與補充水分');
+        } else {
+          tips.push('目前氣溫舒適');
+        }
+
+        if (aqi > 100) {
+          tips.push('空氣指標 AQI ' + Math.round(aqi) + ' 偏高，外出建議配戴口罩');
+        } else {
+          tips.push('空氣品質' + (aqi <= 50 ? '良好' : '普通'));
+        }
+        return '出門提醒：' + tips.join('・');
+      }
+
+      function renderDashboard() {
+        var w = state.weather;
+        var a = state.air;
+        var unitStr = '°' + state.unit;
+
+        var elLoc = document.getElementById('el-loc-name');
+        if (elLoc) elLoc.textContent = state.locName;
+
+        var elTemp = document.getElementById('el-temp-now');
+        if (elTemp) elTemp.textContent = formatTempVal(w.tempC, 1);
+
+        var elUnit = document.getElementById('el-temp-unit');
+        if (elUnit) elUnit.textContent = unitStr;
+
+        var elFeels = document.getElementById('el-feels');
+        if (elFeels) elFeels.textContent = formatTempVal(w.feelsC, 1);
+
+        var elFeelsU = document.getElementById('el-feels-unit');
+        if (elFeelsU) elFeelsU.textContent = unitStr;
+
+        var elHum = document.getElementById('el-humidity');
+        if (elHum) elHum.textContent = typeof w.humidity === 'number' ? String(Math.round(w.humidity)) : '--';
+
+        var elRain = document.getElementById('el-rain-prob');
+        if (elRain) elRain.textContent = typeof w.rainProb === 'number' ? String(Math.round(w.rainProb)) : '--';
+
+        var elWind = document.getElementById('el-wind');
+        if (elWind) elWind.textContent = typeof w.windKmh === 'number' ? w.windKmh.toFixed(1) : '--';
+
+        var uvLevel = '';
+        if (typeof w.uvMax === 'number' && !isNaN(w.uvMax)) {
+          var uv = w.uvMax;
+          var uvDesc = uv >= 8 ? '過量' : (uv >= 6 ? '高量' : (uv >= 3 ? '中量' : '低量'));
+          uvLevel = '今日最高 UV ' + uv.toFixed(1) + ' (' + uvDesc + ')';
+        } else {
+          uvLevel = '紫外線 UV --';
+        }
+        var elUv = document.getElementById('el-uv-badge');
+        if (elUv) elUv.textContent = uvLevel;
+
+        var wmo = getWmoInfo(w.code, w.isDay);
+        var elIcon = document.getElementById('el-weather-icon');
+        if (elIcon) elIcon.innerHTML = renderWeatherSvg(wmo.kind);
+
+        var elDesc = document.getElementById('el-weather-desc');
+        if (elDesc) elDesc.textContent = wmo.text;
+
+        var elHiLo = document.getElementById('el-weather-hilo');
+        if (elHiLo) {
+          elHiLo.textContent = '最高 ' + formatTempVal(w.highC, 0) + '° / 最低 ' + formatTempVal(w.lowC, 0) + '°';
+        }
+
+        /* Render Air Quality */
+        var aqiTheme = getAqiTheme(a.aqi);
+        var cardAqi = document.getElementById('card-aqi');
+        if (cardAqi) cardAqi.className = aqiTheme.cardClass;
+
+        var elAqiNum = document.getElementById('el-aqi-num');
+        if (elAqiNum) {
+          elAqiNum.textContent = typeof a.aqi === 'number' && !isNaN(a.aqi) ? String(Math.round(a.aqi)) : '--';
+          elAqiNum.style.color = aqiTheme.textColor;
+        }
+
+        var elAqiBadge = document.getElementById('el-aqi-badge');
+        if (elAqiBadge) {
+          elAqiBadge.textContent = aqiTheme.label;
+          elAqiBadge.style.backgroundColor = aqiTheme.color;
+        }
+
+        var elAqiAdvice = document.getElementById('el-aqi-advice');
+        if (elAqiAdvice) elAqiAdvice.textContent = aqiTheme.advice;
+
+        var pct = 0;
+        if (typeof a.aqi === 'number' && !isNaN(a.aqi)) {
+          pct = Math.max(2, Math.min(98, (a.aqi / 300) * 100));
+        }
+        var elPtr = document.getElementById('el-aqi-pointer');
+        if (elPtr) elPtr.style.left = pct.toFixed(1) + '%';
+
+        var elPm25 = document.getElementById('el-pm25');
+        if (elPm25) elPm25.textContent = typeof a.pm25 === 'number' && !isNaN(a.pm25) ? a.pm25.toFixed(1) : '--';
+
+        var elPm10 = document.getElementById('el-pm10');
+        if (elPm10) elPm10.textContent = typeof a.pm10 === 'number' && !isNaN(a.pm10) ? a.pm10.toFixed(1) : '--';
+
+        var elO3 = document.getElementById('el-o3');
+        if (elO3) elO3.textContent = typeof a.o3 === 'number' && !isNaN(a.o3) ? String(Math.round(a.o3)) : '--';
+
+        var elNo2 = document.getElementById('el-no2');
+        if (elNo2) elNo2.textContent = typeof a.no2 === 'number' && !isNaN(a.no2) ? String(Math.round(a.no2)) : '--';
+
+        var mainPol = '主要指標 PM2.5';
+        if (typeof a.pm10 === 'number' && typeof a.pm25 === 'number' && a.pm10 > a.pm25 * 2.8) {
+          mainPol = '主要指標 PM10';
+        }
+        var elPol = document.getElementById('el-main-pollutant');
+        if (elPol) elPol.textContent = mainPol;
+
+        var elTip = document.getElementById('el-outing-tip');
+        if (elTip) elTip.textContent = buildOutingTip();
+
+        renderForecastStrips();
+        syncModalSelections();
+      }
+
+      function renderForecastStrips() {
+        var hourlyContainer = document.getElementById('el-hourly-row');
+        var dailyContainer = document.getElementById('el-daily-row');
+        var i, item, wInfo, aTheme, html = '';
+
+        if (hourlyContainer) {
+          var hArr = state.weather.hourly || [];
+          for (i = 0; i < hArr.length; i++) {
+            item = hArr[i];
+            wInfo = getWmoInfo(item.code, item.isDay);
+            var aqiBadgeHtml = '';
+            if (typeof item.aqi === 'number' && !isNaN(item.aqi)) {
+              aTheme = getAqiTheme(item.aqi);
+              aqiBadgeHtml = '<span class="slot-aqi-tag" style="background-color:' + aTheme.color + ';">AQI ' + Math.round(item.aqi) + '</span>';
+            }
+            html += '<div class="slot-item-8">' +
+              '<div class="slot-card' + (i === 0 ? ' now-slot' : '') + '">' +
+              '<div class="slot-time">' + item.label + '</div>' +
+              '<div class="slot-icon">' + renderWeatherSvg(wInfo.kind) + '</div>' +
+              '<div class="slot-temp">' + formatTempVal(item.tempC, 0) + '°</div>' +
+              '<div class="slot-meta">降雨 ' + Math.round(item.rainProb || 0) + '%</div>' +
+              aqiBadgeHtml +
+              '</div></div>';
+          }
+          hourlyContainer.innerHTML = html;
+        }
+
+        if (dailyContainer) {
+          var dArr = state.weather.daily || [];
+          var dHtml = '';
+          for (i = 0; i < dArr.length; i++) {
+            item = dArr[i];
+            wInfo = getWmoInfo(item.code, 1);
+            dHtml += '<div class="slot-item-5">' +
+              '<div class="slot-card' + (i === 0 ? ' now-slot' : '') + '">' +
+              '<div class="slot-time">' + item.label + '</div>' +
+              '<div class="slot-icon">' + renderWeatherSvg(wInfo.kind) + '</div>' +
+              '<div class="day-cond">' + wInfo.text + '</div>' +
+              '<div class="day-range">' + formatTempVal(item.maxC, 0) + '° <span class="day-low">/ ' + formatTempVal(item.minC, 0) + '°</span></div>' +
+              '<div class="slot-meta">降雨機率 ' + Math.round(item.rainProb || 0) + '%</div>' +
+              '</div></div>';
+          }
+          dailyContainer.innerHTML = dHtml;
+        }
+
+        var tabH = document.getElementById('tab-hourly');
+        var tabD = document.getElementById('tab-daily');
+        if (state.activeTab === 'hourly') {
+          if (hourlyContainer) hourlyContainer.style.display = '';
+          if (dailyContainer) dailyContainer.style.display = 'none';
+          if (tabH) tabH.className = 'tab-btn active';
+          if (tabD) tabD.className = 'tab-btn';
+        } else {
+          if (hourlyContainer) hourlyContainer.style.display = 'none';
+          if (dailyContainer) dailyContainer.style.display = '';
+          if (tabH) tabH.className = 'tab-btn';
+          if (tabD) tabD.className = 'tab-btn active';
+        }
+      }
+
+      function setStatus(kind, msg) {
+        var dot = document.getElementById('el-status-dot');
+        var txt = document.getElementById('el-status-text');
+        if (dot) {
+          dot.className = 'status-dot' + (kind === 'warn' ? ' warn' : (kind === 'loading' ? ' loading' : ''));
+        }
+        if (txt) {
+          txt.textContent = msg;
+        }
+      }
+
+      function showToast(text) {
+        var el = document.getElementById('toast-msg');
+        if (!el) return;
+        el.textContent = text;
+        el.className = 'visible';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.className = '';
+        }, 2400);
+      }
+
+      /* Pure ES5 XMLHttpRequest GET helper */
+      function xhrGetJson(url, callback) {
+        var xhr = new XMLHttpRequest();
+        var done = false;
+        xhr.open('GET', url, true);
+        xhr.timeout = 12000;
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4 && !done) {
+            done = true;
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                var data = JSON.parse(xhr.responseText);
+                callback(null, data);
+              } catch (e) {
+                callback(new Error('JSON parse error'), null);
+              }
+            } else {
+              callback(new Error('HTTP ' + xhr.status), null);
+            }
+          }
+        };
+        xhr.onerror = function () {
+          if (!done) {
+            done = true;
+            callback(new Error('Network error'), null);
+          }
+        };
+        xhr.ontimeout = function () {
+          if (!done) {
+            done = true;
+            callback(new Error('Timeout'), null);
+          }
+        };
+        try {
+          xhr.send();
+        } catch (e) {
+          if (!done) {
+            done = true;
+            callback(e, null);
+          }
+        }
+      }
+
+      function findStartHourIndex(timesArray) {
+        if (!timesArray || !timesArray.length) return 0;
+        var nowMs = getTaiwanDate().getTime();
+        var bestIdx = 0;
+        var i, parsed;
+        for (i = 0; i < timesArray.length; i++) {
+          parsed = parseIsoParts(timesArray[i]);
+          if (parsed && parsed.dateObj.getTime() >= nowMs - 3500000) {
+            bestIdx = i;
+            break;
+          }
+        }
+        return bestIdx;
+      }
+
+      function fetchLiveAll(showNotice) {
+        if (state.isFetching) return;
+        state.isFetching = true;
+        setStatus('loading', '正在同步 ' + state.locName + ' 即時氣象與空氣品質...');
+
+        var lat = state.lat.toFixed(4);
+        var lon = state.lon.toFixed(4);
+
+        var weatherUrl = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat +
+          '&longitude=' + lon +
+          '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,is_day' +
+          '&hourly=temperature_2m,precipitation_probability,weather_code' +
+          '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max' +
+          '&timezone=Asia%2FTaipei&forecast_days=6';
+
+        var airUrl = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + lat +
+          '&longitude=' + lon +
+          '&current=us_aqi,pm2_5,pm10,ozone,nitrogen_dioxide' +
+          '&hourly=us_aqi,pm2_5' +
+          '&timezone=Asia%2FTaipei&forecast_days=2';
+
+        var pending = 2;
+        var weatherOk = false;
+        var airOk = false;
+
+        function finishBoth() {
+          pending -= 1;
+          if (pending > 0) return;
+          state.isFetching = false;
+
+          /* Merge hourly AQI map into weather hourly slots */
+          var i, slot;
+          for (i = 0; i < state.weather.hourly.length; i++) {
+            slot = state.weather.hourly[i];
+            if (slot.isoKey && typeof state.air.hourlyAqi[slot.isoKey] === 'number') {
+              slot.aqi = state.air.hourlyAqi[slot.isoKey];
+            } else if (i === 0 && typeof state.air.aqi === 'number') {
+              slot.aqi = state.air.aqi;
+            }
+          }
+
+          /* Subtle 1px pixel-shift each 30-min cycle to protect old IPS panel */
+          state.pixelShiftStep = (state.pixelShiftStep + 1) % 4;
+          var dx = (state.pixelShiftStep === 1 ? 1 : (state.pixelShiftStep === 3 ? -1 : 0));
+          var dy = (state.pixelShiftStep === 2 ? 1 : 0);
+          var shell = document.getElementById('kiosk-shell');
+          if (shell) {
+            shell.style.webkitTransform = 'translate(' + dx + 'px,' + dy + 'px)';
+            shell.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+          }
+
+          var now = getTaiwanDate();
+          var syncTime = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+          if (weatherOk && airOk) {
+            setStatus('ok', state.locName + ' 即時連線正常・最後更新 ' + syncTime);
+            if (showNotice) showToast('已同步最新天氣與 AQI 數據');
+          } else if (weatherOk || airOk) {
+            setStatus('warn', '部分資料已更新 (' + syncTime + ')・未連線項目維持前次數值');
+            if (showNotice) showToast('部分 API 已更新');
+          } else {
+            setStatus('warn', '目前無法連線至氣象伺服器，顯示臺中離線基準資料');
+            if (showNotice) showToast('網路連線失敗，維持離線預覽基準');
+          }
+          renderDashboard();
+        }
+
+        xhrGetJson(weatherUrl, function (err, data) {
+          if (!err && data && data.current) {
+            weatherOk = true;
+            var cur = data.current;
+            if (typeof cur.temperature_2m === 'number') state.weather.tempC = cur.temperature_2m;
+            if (typeof cur.apparent_temperature === 'number') state.weather.feelsC = cur.apparent_temperature;
+            if (typeof cur.relative_humidity_2m === 'number') state.weather.humidity = cur.relative_humidity_2m;
+            if (typeof cur.wind_speed_10m === 'number') state.weather.windKmh = cur.wind_speed_10m;
+            if (typeof cur.weather_code === 'number') state.weather.code = cur.weather_code;
+            if (typeof cur.is_day === 'number') state.weather.isDay = cur.is_day;
+
+            if (data.daily && data.daily.time && data.daily.time.length > 0) {
+              if (data.daily.temperature_2m_max && typeof data.daily.temperature_2m_max[0] === 'number') {
+                state.weather.highC = data.daily.temperature_2m_max[0];
+              }
+              if (data.daily.temperature_2m_min && typeof data.daily.temperature_2m_min[0] === 'number') {
+                state.weather.lowC = data.daily.temperature_2m_min[0];
+              }
+              if (data.daily.uv_index_max && typeof data.daily.uv_index_max[0] === 'number') {
+                state.weather.uvMax = data.daily.uv_index_max[0];
+              }
+
+              var dSlots = [];
+              var maxDays = Math.min(5, data.daily.time.length);
+              var dIdx, pDay;
+              for (dIdx = 0; dIdx < maxDays; dIdx++) {
+                pDay = parseIsoParts(data.daily.time[dIdx]);
+                var dayName = dIdx === 0 ? '今日' : (pDay ? ('週' + WEEKDAYS[pDay.dateObj.getDay()] + ' ' + pDay.month + '/' + pDay.day) : data.daily.time[dIdx]);
+                dSlots.push({
+                  label: dayName,
+                  code: data.daily.weather_code ? data.daily.weather_code[dIdx] : 1,
+                  maxC: data.daily.temperature_2m_max ? data.daily.temperature_2m_max[dIdx] : 21,
+                  minC: data.daily.temperature_2m_min ? data.daily.temperature_2m_min[dIdx] : 16,
+                  rainProb: (data.daily.precipitation_probability_max && typeof data.daily.precipitation_probability_max[dIdx] === 'number')
+                    ? data.daily.precipitation_probability_max[dIdx] : 0
+                });
+              }
+              if (dSlots.length > 0) state.weather.daily = dSlots;
+            }
+
+            if (data.hourly && data.hourly.time && data.hourly.time.length > 0) {
+              var startIdx = findStartHourIndex(data.hourly.time);
+              if (data.hourly.precipitation_probability && typeof data.hourly.precipitation_probability[startIdx] === 'number') {
+                state.weather.rainProb = data.hourly.precipitation_probability[startIdx];
+              }
+              var hSlots = [];
+              var stepIdx, idx, pHr;
+              for (stepIdx = 0; stepIdx < 8; stepIdx++) {
+                idx = startIdx + stepIdx * 3;
+                if (idx >= data.hourly.time.length) break;
+                pHr = parseIsoParts(data.hourly.time[idx]);
+                var hrNum = pHr ? pHr.hour : 12;
+                hSlots.push({
+                  isoKey: data.hourly.time[idx],
+                  label: stepIdx === 0 ? '現在' : (pad2(hrNum) + ':00'),
+                  tempC: data.hourly.temperature_2m ? data.hourly.temperature_2m[idx] : state.weather.tempC,
+                  rainProb: (data.hourly.precipitation_probability && typeof data.hourly.precipitation_probability[idx] === 'number')
+                    ? data.hourly.precipitation_probability[idx] : 0,
+                  code: data.hourly.weather_code ? data.hourly.weather_code[idx] : state.weather.code,
+                  isDay: (hrNum >= 6 && hrNum < 18) ? 1 : 0,
+                  aqi: null
+                });
+              }
+              if (hSlots.length > 0) state.weather.hourly = hSlots;
+            }
+          }
+          finishBoth();
+        });
+
+        xhrGetJson(airUrl, function (err, data) {
+          if (!err && data) {
+            airOk = true;
+            if (data.current) {
+              if (typeof data.current.us_aqi === 'number') state.air.aqi = data.current.us_aqi;
+              if (typeof data.current.pm2_5 === 'number') state.air.pm25 = data.current.pm2_5;
+              if (typeof data.current.pm10 === 'number') state.air.pm10 = data.current.pm10;
+              if (typeof data.current.ozone === 'number') state.air.o3 = data.current.ozone;
+              if (typeof data.current.nitrogen_dioxide === 'number') state.air.no2 = data.current.nitrogen_dioxide;
+            }
+            if (data.hourly && data.hourly.time && data.hourly.us_aqi) {
+              var map = {};
+              var k;
+              for (k = 0; k < data.hourly.time.length; k++) {
+                if (typeof data.hourly.us_aqi[k] === 'number') {
+                  map[data.hourly.time[k]] = data.hourly.us_aqi[k];
+                }
+              }
+              state.air.hourlyAqi = map;
+            }
+          }
+          finishBoth();
+        });
+      }
+
+      function buildDistrictPills() {
+        var wrap = document.getElementById('el-district-pills');
+        if (!wrap) return;
+        var html = '';
+        var i, d;
+        for (i = 0; i < DISTRICTS.length; i++) {
+          d = DISTRICTS[i];
+          html += '<button type="button" class="opt-btn" data-loc-idx="' + i + '">' + d.name + '</button>';
+        }
+        wrap.innerHTML = html;
+
+        wrap.addEventListener('click', function (ev) {
+          var t = ev.target || ev.srcElement;
+          if (!t || !t.getAttribute) return;
+          var idxStr = t.getAttribute('data-loc-idx');
+          if (idxStr === null) return;
+          var idx = parseInt(idxStr, 10);
+          if (!isNaN(idx) && DISTRICTS[idx]) {
+            var chosen = DISTRICTS[idx];
+            state.locId = chosen.id;
+            state.locName = chosen.name;
+            state.lat = chosen.lat;
+            state.lon = chosen.lon;
+            savePrefs();
+            syncModalSelections();
+            closeModal();
+            fetchLiveAll(true);
+          }
+        });
+      }
+
+      function syncModalSelections() {
+        var locWrap = document.getElementById('el-district-pills');
+        var btns, i, b;
+        if (locWrap) {
+          btns = locWrap.getElementsByTagName('button');
+          for (i = 0; i < btns.length; i++) {
+            b = btns[i];
+            var idx = parseInt(b.getAttribute('data-loc-idx'), 10);
+            b.className = (DISTRICTS[idx] && DISTRICTS[idx].id === state.locId) ? 'opt-btn selected' : 'opt-btn';
+          }
+        }
+
+        var nightWrap = document.getElementById('el-nightmode-pills');
+        if (nightWrap) {
+          btns = nightWrap.getElementsByTagName('button');
+          for (i = 0; i < btns.length; i++) {
+            b = btns[i];
+            b.className = (b.getAttribute('data-night') === state.nightMode) ? 'opt-btn selected' : 'opt-btn';
+          }
+        }
+
+        var dimWrap = document.getElementById('el-dimlevel-pills');
+        if (dimWrap) {
+          btns = dimWrap.getElementsByTagName('button');
+          for (i = 0; i < btns.length; i++) {
+            b = btns[i];
+            var val = parseFloat(b.getAttribute('data-dim'));
+            b.className = (Math.abs(val - state.dimOpacity) < 0.02) ? 'opt-btn selected' : 'opt-btn';
+          }
+        }
+
+        var unitWrap = document.getElementById('el-unit-pills');
+        if (unitWrap) {
+          btns = unitWrap.getElementsByTagName('button');
+          for (i = 0; i < btns.length; i++) {
+            b = btns[i];
+            b.className = (b.getAttribute('data-unit') === state.unit) ? 'opt-btn selected' : 'opt-btn';
+          }
+        }
+
+        var inpName = document.getElementById('inp-custom-name');
+        var inpLat = document.getElementById('inp-custom-lat');
+        var inpLon = document.getElementById('inp-custom-lon');
+        if (inpName && state.locId === 'custom') inpName.value = state.locName;
+        if (inpLat) inpLat.value = state.lat.toFixed(4);
+        if (inpLon) inpLon.value = state.lon.toFixed(4);
+      }
+
+      function openModal() {
+        syncModalSelections();
+        var m = document.getElementById('modal-settings');
+        if (m) m.className = 'modal-backdrop open';
+      }
+
+      function closeModal() {
+        var m = document.getElementById('modal-settings');
+        if (m) m.className = 'modal-backdrop';
+      }
+
+      function bindControls() {
+        var btnDist = document.getElementById('btn-district');
+        if (btnDist) btnDist.addEventListener('click', openModal);
+
+        var btnSet = document.getElementById('btn-settings');
+        if (btnSet) btnSet.addEventListener('click', openModal);
+
+        var btnClose = document.getElementById('btn-close-modal');
+        if (btnClose) btnClose.addEventListener('click', closeModal);
+
+        var modalBg = document.getElementById('modal-settings');
+        if (modalBg) {
+          modalBg.addEventListener('click', function (ev) {
+            if (ev.target === modalBg) closeModal();
+          });
+        }
+
+        var btnRef = document.getElementById('btn-refresh');
+        if (btnRef) {
+          btnRef.addEventListener('click', function () {
+            fetchLiveAll(true);
+          });
+        }
+
+        var btnNightQuick = document.getElementById('btn-night-quick');
+        if (btnNightQuick) {
+          btnNightQuick.addEventListener('click', function () {
+            if (state.nightMode === 'auto') {
+              state.nightMode = 'on';
+              showToast('已開啟夜間微光低亮度模式');
+            } else if (state.nightMode === 'on') {
+              state.nightMode = 'off';
+              showToast('已切換為常駐日間高對比');
+            } else {
+              state.nightMode = 'auto';
+              showToast('已恢復自動夜間模式 (23:00–06:30)');
+            }
+            savePrefs();
+            applyNightState(getTaiwanDate());
+            syncModalSelections();
+          });
+        }
+
+        var tabH = document.getElementById('tab-hourly');
+        if (tabH) {
+          tabH.addEventListener('click', function () {
+            state.activeTab = 'hourly';
+            renderForecastStrips();
+          });
+        }
+
+        var tabD = document.getElementById('tab-daily');
+        if (tabD) {
+          tabD.addEventListener('click', function () {
+            state.activeTab = 'daily';
+            renderForecastStrips();
+          });
+        }
+
+        var nightWrap = document.getElementById('el-nightmode-pills');
+        if (nightWrap) {
+          nightWrap.addEventListener('click', function (ev) {
+            var t = ev.target || ev.srcElement;
+            var nm = t && t.getAttribute ? t.getAttribute('data-night') : null;
+            if (!nm) return;
+            state.nightMode = nm;
+            savePrefs();
+            applyNightState(getTaiwanDate());
+            syncModalSelections();
+            showToast('已更新夜間亮度模式');
+          });
+        }
+
+        var dimWrap = document.getElementById('el-dimlevel-pills');
+        if (dimWrap) {
+          dimWrap.addEventListener('click', function (ev) {
+            var t = ev.target || ev.srcElement;
+            var dm = t && t.getAttribute ? t.getAttribute('data-dim') : null;
+            if (!dm) return;
+            var parsed = parseFloat(dm);
+            if (!isNaN(parsed)) {
+              state.dimOpacity = parsed;
+              if (state.nightMode === 'off') state.nightMode = 'on';
+              savePrefs();
+              applyNightState(getTaiwanDate());
+              syncModalSelections();
+              showToast('已套用減光強度 ' + Math.round(parsed * 100) + '%');
+            }
+          });
+        }
+
+        var unitWrap = document.getElementById('el-unit-pills');
+        if (unitWrap) {
+          unitWrap.addEventListener('click', function (ev) {
+            var t = ev.target || ev.srcElement;
+            var u = t && t.getAttribute ? t.getAttribute('data-unit') : null;
+            if (u === 'C' || u === 'F') {
+              state.unit = u;
+              savePrefs();
+              renderDashboard();
+              showToast('溫度單位已切換為 °' + u);
+            }
+          });
+        }
+
+        var btnCustom = document.getElementById('btn-apply-custom');
+        if (btnCustom) {
+          btnCustom.addEventListener('click', function () {
+            var inpName = document.getElementById('inp-custom-name');
+            var inpLat = document.getElementById('inp-custom-lat');
+            var inpLon = document.getElementById('inp-custom-lon');
+            var latVal = inpLat ? parseFloat(inpLat.value) : NaN;
+            var lonVal = inpLon ? parseFloat(inpLon.value) : NaN;
+            if (isNaN(latVal) || isNaN(lonVal) || latVal < -90 || latVal > 90 || lonVal < -180 || lonVal > 180) {
+              showToast('請輸入有效的緯度 (-90~90) 與經度 (-180~180)');
+              return;
+            }
+            var customLabel = (inpName && inpName.value.replace(/^\s+|\s+$/g, '')) || ('自訂座標 ' + latVal.toFixed(2) + ',' + lonVal.toFixed(2));
+            state.locId = 'custom';
+            state.locName = customLabel;
+            state.lat = latVal;
+            state.lon = lonVal;
+            savePrefs();
+            closeModal();
+            fetchLiveAll(true);
+          });
+        }
+      }
+
+      function init() {
+        loadSavedPrefs();
+        buildDistrictPills();
+        bindControls();
+        tickClock();
+        applyNightState(getTaiwanDate());
+        renderDashboard();
+
+        if (clockTimer) clearInterval(clockTimer);
+        clockTimer = setInterval(tickClock, 1000);
+
+        fetchLiveAll(false);
+        if (pollTimer) clearInterval(pollTimer);
+        /* Refresh every 30 minutes to keep 1GB RAM clean and stay well under Open-Meteo free quota */
+        pollTimer = setInterval(function () {
+          fetchLiveAll(false);
+        }, 30 * 60 * 1000);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
